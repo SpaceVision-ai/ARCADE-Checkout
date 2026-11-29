@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arcade-human"
-version = "1.0.0"
-description = "Reader, validator and tools for ARCADE-Checkout-Human: 3-D hand-object demonstrations at a self-checkout counter"
+version = "1.1.0"
+description = "Reader, validator and tools for ARCADE-Checkout-Human: 3D hand-object demonstrations at a self-checkout counter"
 readme = "README.md"
-license = "CC-BY-NC-4.0"
+license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.22", "h5py>=3.6", "pillow>=10"]
@@ -19,8 +19,8 @@ viewer = ["rerun-sdk>=0.28"]
 dev = ["pytest>=7", "matplotlib>=3.5"]
 
 [project.urls]
-Repository = "https://github.com/SpaceVision-ai/ARCADE-Checkout/tree/main/human"
-Overview = "https://github.com/SpaceVision-ai/ARCADE-Checkout"
+Repository = "https://github.com/SpaceVision-AI/ARCADE-Checkout/tree/main/human"
+Overview = "https://github.com/SpaceVision-AI/ARCADE-Checkout"
 
 [project.scripts]
 arcade-human = "arcade_human.__main__:main"

@@ -3,7 +3,7 @@ and the holding lanes with grasp/release events (requires the ``viz`` extra: mat
 
     arcade-human overview RELEASE EPISODE_ID card.png
 
-For 3-D renders and videos see ``arcade_human.render``; for the interactive viewer ``arcade_human.viewer``.
+For 3D renders and videos see ``arcade_human.render``; for the interactive viewer ``arcade_human.viewer``.
 """
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def plot_overview(ep: Episode, out: str):
     ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.98), frameon=False, fontsize=11, ncol=5, markerscale=1.4,
               columnspacing=1.0, handletextpad=0.3)
 
-    # 3. holding lanes (solid) with the 2-D HOI label (thin), and the events
+    # 3. holding lanes (solid) with the 2D HOI label (thin), and the events
     ax = axs[2]
     for i, s in enumerate(("left", "right")):
         y = 1 - i
@@ -105,7 +105,7 @@ def plot_overview(ep: Episode, out: str):
                        Line2D([], [], marker="v", ls="", markerfacecolor="white", markeredgecolor=COL["ink"],
                               markersize=8, label="release"),
                        Patch(color=COL["mute"], label="holding"),
-                       Patch(color=COL["mute"], alpha=0.4, label="2-D HOI label (thin)")],
+                       Patch(color=COL["mute"], alpha=0.4, label="2D HOI label (thin)")],
               loc="lower right", frameon=False, fontsize=11, ncol=4, bbox_to_anchor=(1.0, 0.98))
 
     fig.suptitle(f"{ep.episode_id} · {ep.product}\n{ep.task}", x=0.01, ha="left", fontsize=14,

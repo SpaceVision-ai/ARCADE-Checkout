@@ -1,4 +1,4 @@
-"""One visual style for every ARCADE figure, render and viewer: colours, fonts and 2-D overlays.
+"""One visual style for every ARCADE figure, render and viewer: colours, fonts and 2D overlays.
 
 Blue is always the left hand and orange the right hand (Tableau-10 C0/C1, colour-blind safe);
 everything else is neutral grey. Importing this module needs only the standard library; the
@@ -28,9 +28,11 @@ SIDES = ("left", "right")
 FONT_CANDIDATES = {
     False: (os.environ.get("ARCADE_FONT", ""), "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "/Library/Fonts/Arial.ttf",
+            "/System/Library/Fonts/Supplemental/Arial.ttf",
             "C:/Windows/Fonts/arial.ttf"),
     True: (os.environ.get("ARCADE_FONT_BOLD", ""), "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/Library/Fonts/Arial Bold.ttf",
+           "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
            "C:/Windows/Fonts/arialbd.ttf"),
 }
 

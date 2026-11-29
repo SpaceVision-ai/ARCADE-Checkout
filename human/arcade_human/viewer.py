@@ -1,6 +1,6 @@
-"""Interactive 3-D viewer for ARCADE-Checkout-Human episodes, built on rerun (https://rerun.io).
+"""Interactive 3D viewer for ARCADE-Checkout-Human episodes, built on rerun (https://rerun.io).
 
-    pip install "arcade-human[viewer]"                      # rerun-sdk >= 0.28 (use its own venv next to lerobot 0.3)
+    pip install -e ".[viewer]"                              # rerun-sdk >= 0.28 (use its own venv next to lerobot 0.3)
     arcade-human view RELEASE J03826_left                   # opens the rerun viewer
     arcade-human view RELEASE J03826_left --save ep.rrd     # or write a recording: `rerun ep.rrd` on any machine
 
@@ -97,7 +97,7 @@ def blueprint():
     import rerun.blueprint as rrb
     return rrb.Blueprint(
         rrb.Vertical(
-            rrb.Spatial3DView(origin="world", name="3-D (counter frame)"),
+            rrb.Spatial3DView(origin="world", name="3D (counter frame)"),
             rrb.Horizontal(rrb.TimeSeriesView(origin="holding", name="holding per hand"),
                            rrb.TextLogView(origin="events", name="events")),
             row_shares=[3, 1]),
