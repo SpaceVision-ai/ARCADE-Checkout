@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Commercial evaluation, licensed data, data for your site or robot
+    url: mailto:contact@space-vision.ai?subject=ARCADE-Checkout
+    about: Write to us with your company, your robot (and whether you have its URDF) and what you want to use the data for.
+  - name: Access to the full datasets (non-commercial)
+    url: https://huggingface.co/SpaceVision-AI
+    about: Request access on the dataset's Hugging Face page.
