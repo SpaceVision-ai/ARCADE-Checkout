@@ -1,0 +1,15 @@
+name: docs
+on:
+  push:
+    paths: ["**.md", "docs/**", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["**.md", "docs/**", ".github/workflows/docs.yml"]
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python docs/check_release_numbers.py

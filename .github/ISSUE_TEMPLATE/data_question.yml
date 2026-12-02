@@ -1,0 +1,23 @@
+name: Question or problem with the data or the code
+description: A figure that does not match, a field you cannot interpret, a loading error.
+labels: [question]
+body:
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Dataset
+      options: [ARCADE-Checkout-Human, ARCADE-Checkout-FFW-SH5, ARCADE-Checkout-UR10e, ARCADE-Checkout-G1, the repository code]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release version
+      description: "`meta/info.json -> release_version` (human) or `meta/arcade.json -> retarget.version` (robots)"
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did and what you expected
+      description: Episode ids, the code you ran and its output.
+    validations:
+      required: true

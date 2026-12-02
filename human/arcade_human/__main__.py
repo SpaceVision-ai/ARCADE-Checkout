@@ -17,7 +17,7 @@ def main(argv=None):
     p.add_argument("--no-physical", action="store_true", help="skip physical sanity checks")
     p = sub.add_parser("quality", help="quality summary: the README numbers, computed from the files")
     p.add_argument("root"); p.add_argument("--json", action="store_true")
-    p = sub.add_parser("view", help="interactive 3-D viewer (rerun; extra: viewer)")
+    p = sub.add_parser("view", help="interactive 3D viewer (rerun; extra: viewer)")
     p.add_argument("root"); p.add_argument("episode")
     p.add_argument("--save", default=None, help="write an .rrd recording instead of opening the viewer")
     p.add_argument("--masks", action="store_true", help="also log the product mask of the top camera")
@@ -45,7 +45,7 @@ def main(argv=None):
         from .reader import ArcadeHuman
         i = ArcadeHuman(a.root).info
         print(json.dumps({k: i[k] for k in ("name", "release_version", "schema", "session", "fps", "n_episodes",
-                                             "n_frames", "n_events", "n_mask_files", "products") if k in i}, indent=1))
+                                             "n_episodes_passed", "n_frames", "n_events", "n_mask_files", "products") if k in i}, indent=1))
         return 0
     if a.cmd == "validate":
         from .validate import validate
@@ -64,6 +64,15 @@ def main(argv=None):
         from .viewer import view
         print(view(a.root, a.episode, a.save, a.masks) or "viewer launched")
         return 0
+    if a.cmd in ("still", "overview"):                       # a readable message instead of a traceback
+        from .reader import ArcadeHuman
+        ds = ArcadeHuman(a.root)
+        if a.episode not in ds.episode_ids:
+            raise SystemExit(f"unknown episode {a.episode!r}; this release has {', '.join(ds.episode_ids[:6])}, ...")
+        if a.cmd == "still" and a.frame is not None:
+            n = ds.load(a.episode).n_frames
+            if not 0 <= a.frame < n:
+                raise SystemExit(f"--frame {a.frame} is outside {a.episode} (frames 0 to {n - 1})")
     if a.cmd in ("video", "still", "grid", "products"):
         if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
             os.environ.setdefault("MUJOCO_GL", "egl")          # headless Linux; macOS/Windows use the default

@@ -228,5 +228,3 @@ __marimo__/
 /robots/retarget/universal_robots_ur10e_robotiq_2f140/ur10e_2f140_dual.urdf
 /robots/retarget/unitree_g1_dex3/upstream/
 
-# the retargeting logs are part of the robot samples
-!robots/samples/**/*.log

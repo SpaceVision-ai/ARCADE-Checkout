@@ -98,6 +98,11 @@ def validate(root: str, physical: bool = True) -> Tuple[List[str], List[str]]:
             st = g["object/state"][:]
             if not set(np.unique(st)) <= set(S.OBJECT_STATES):
                 errors.append(f"{tag} unknown object/state values {sorted(set(np.unique(st)))}")
+            for k, s in enumerate(S.SIDES, 1):   # carrying names the one hand object/state says the product moves with
+                if np.any(g[f"interaction/{s}/carrying"][:].astype(bool) != (st == k)):
+                    errors.append(f"{tag} interaction/{s}/carrying disagrees with object/state")
+            if "check_passed" in r and bool(r["check_passed"]) != (not r.get("check_failed")):
+                errors.append(f"{tag} check_passed {r.get('check_passed')} but check_failed {r.get('check_failed')}")
             ef = g["events/frame"][:]
             ek = [x.decode() if isinstance(x, bytes) else x for x in g["events/kind"][:]]
             if np.any((ef < 0) | (ef >= T)):

@@ -1,0 +1,142 @@
+{
+ "human": {
+  "dataset": "ARCADE-Checkout-Human",
+  "version": "1.1.0",
+  "episodes": 114,
+  "passed": 111,
+  "rejected": 3,
+  "failed_rules": {
+   "held_product_axis": 2,
+   "hand_product_gap": 1,
+   "held_product_vs_masks": 1,
+   "product_vs_masks": 1
+  },
+  "episode_frames": 17188,
+  "unique_session_frames": 8969,
+  "unique_minutes": 7.5,
+  "events": 424,
+  "capture_fps": 19.94,
+  "task_kinds_passing": {
+   "pass": 55,
+   "one_hand": 43,
+   "both_hands": 12,
+   "repeated": 1
+  },
+  "size_mb_core": 40.1
+ },
+ "ffw_sh5": {
+  "dataset": "ARCADE-Checkout-FFW-SH5",
+  "episodes": 111,
+  "passed": 84,
+  "rejected": 27,
+  "failed_rules": {
+   "product_path": 9,
+   "hand_overlap": 7,
+   "idle_hand": 5,
+   "finger_self_collision": 5,
+   "arm_branch": 2,
+   "touch_after_release": 2,
+   "grasp_contact": 1,
+   "finger_speed": 1
+  },
+  "splits": {
+   "train": 66,
+   "val": 10,
+   "test": 8,
+   "boundary": 0,
+   "rejected": 27
+  },
+  "steps": 26303,
+  "steps_passing": 19411,
+  "steps_per_episode": {
+   "min": 142,
+   "median": 227,
+   "max": 420
+  },
+  "language_tasks": 12,
+  "language_tasks_passing": 12,
+  "fps": 20,
+  "size_mb": {
+   "lerobot_v3.0": 13.7,
+   "lerobot_v2.1": 18.0,
+   "raw": 12.2
+  }
+ },
+ "ur10e_2f140": {
+  "dataset": "ARCADE-Checkout-UR10e",
+  "episodes": 110,
+  "passed": 85,
+  "rejected": 25,
+  "failed_rules": {
+   "product_shift": 8,
+   "arm_self_contact": 7,
+   "no_grasp": 7,
+   "counter": 6,
+   "gripper_in_product": 2,
+   "joint_speed": 2,
+   "product_hovers": 2,
+   "arm_contact": 1,
+   "gripper_in_product_after_release": 1,
+   "gripper_contact": 1
+  },
+  "splits": {
+   "train": 63,
+   "val": 9,
+   "test": 11,
+   "boundary": 2,
+   "rejected": 25
+  },
+  "steps": 96420,
+  "steps_passing": 72425,
+  "steps_per_episode": {
+   "min": 486,
+   "median": 828,
+   "max": 1647
+  },
+  "language_tasks": 11,
+  "language_tasks_passing": 10,
+  "fps": 20,
+  "size_mb": {
+   "lerobot_v3.0": 12.6,
+   "lerobot_v2.1": 16.0,
+   "raw": 12.8
+  }
+ },
+ "g1_dex3": {
+  "dataset": "ARCADE-Checkout-G1",
+  "episodes": 111,
+  "passed": 95,
+  "rejected": 16,
+  "failed_rules": {
+   "not_gripping": 7,
+   "hand_in_product": 5,
+   "hand_contact": 4,
+   "no_contact": 3,
+   "counter": 1,
+   "hand_in_product_before_grasp": 1
+  },
+  "splits": {
+   "train": 71,
+   "val": 10,
+   "test": 11,
+   "boundary": 3,
+   "rejected": 16
+  },
+  "steps": 14107,
+  "steps_passing": 12310,
+  "steps_per_episode": {
+   "min": 60,
+   "median": 124,
+   "max": 234
+  },
+  "language_tasks": 12,
+  "language_tasks_passing": 12,
+  "fps": 20,
+  "size_mb": {
+   "lerobot_v3.0": 7.9,
+   "lerobot_v2.1": 10.1,
+   "raw": 4.6
+  }
+ },
+ "all_three_robots_pass": 57
+}

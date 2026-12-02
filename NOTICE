@@ -1,0 +1,8 @@
+ARCADE-Checkout
+Copyright 2026 SpaceVision AI
+
+The code (the arcade-human and arcade-retarget packages, scripts and tests) is licensed under the
+Apache License, Version 2.0 (LICENSE). The data (the samples, product meshes, figures and videos in
+this repository, and the full datasets) is licensed under Creative Commons
+Attribution-NonCommercial 4.0 International (LICENSE-DATA). Robot descriptions and meshes stay under
+their makers' licenses (robots/THIRD_PARTY_LICENSES.md).
