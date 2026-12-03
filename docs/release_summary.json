@@ -27,37 +27,37 @@
  "ffw_sh5": {
   "dataset": "ARCADE-Checkout-FFW-SH5",
   "episodes": 111,
-  "passed": 84,
-  "rejected": 27,
+  "passed": 88,
+  "rejected": 23,
   "failed_rules": {
-   "product_path": 9,
    "hand_overlap": 7,
+   "product_path": 6,
    "idle_hand": 5,
-   "finger_self_collision": 5,
    "arm_branch": 2,
    "touch_after_release": 2,
    "grasp_contact": 1,
-   "finger_speed": 1
+   "finger_speed": 1,
+   "finger_self_collision": 1
   },
   "splits": {
-   "train": 66,
+   "train": 67,
    "val": 10,
-   "test": 8,
-   "boundary": 0,
-   "rejected": 27
+   "test": 9,
+   "boundary": 2,
+   "rejected": 23
   },
-  "steps": 26303,
-  "steps_passing": 19411,
+  "steps": 26321,
+  "steps_passing": 20130,
   "steps_per_episode": {
-   "min": 142,
+   "min": 144,
    "median": 227,
-   "max": 420
+   "max": 423
   },
   "language_tasks": 12,
   "language_tasks_passing": 12,
   "fps": 20,
   "size_mb": {
-   "lerobot_v3.0": 13.7,
+   "lerobot_v3.0": 13.6,
    "lerobot_v2.1": 18.0,
    "raw": 12.2
   }
@@ -138,5 +138,5 @@
    "raw": 4.6
   }
  },
- "all_three_robots_pass": 57
+ "all_three_robots_pass": 59
 }
