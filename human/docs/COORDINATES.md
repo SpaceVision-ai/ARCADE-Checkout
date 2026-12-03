@@ -27,7 +27,7 @@ Sanity values from the sample episodes:
 
 The frame was fixed once for the capture rig. It was derived from the multi-view camera
 calibration and refined so that resting products sit on `z = 0`. The camera intrinsics and
-extrinsics are not released.
+extrinsics are not released; they are available under a license agreement.
 
 ### Counter footprint
 

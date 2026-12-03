@@ -265,8 +265,8 @@ unpack it next to it: `unzip masks.zip -d masks`. The reader then uses the `mask
 * `frame_index`, `mask_format`: the two conventions above, in words.
 
 RGB video is not part of the release. For recordings whose participants consented to sharing, it
-can be provided on request, after consultation and de-identification. Camera intrinsics and
-extrinsics are not released.
+is available under a license agreement, after de-identification. Camera intrinsics and
+extrinsics are not released; they are available under a license agreement.
 
 ## Validation
 
