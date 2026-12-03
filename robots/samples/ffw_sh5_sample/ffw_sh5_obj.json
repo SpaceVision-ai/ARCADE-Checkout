@@ -24,15 +24,15 @@
    "holding": [
     {
      "hand": "right",
-     "start": 64,
-     "end": 238
+     "start": 69,
+     "end": 247
     }
    ],
    "carrying": [
     {
      "hand": "right",
-     "start": 66,
-     "end": 220
+     "start": 71,
+     "end": 229
     }
    ],
    "counter": {
@@ -48,10 +48,10 @@
    },
    "track": {
     "hold_dev_p50_mm": 0.2,
-    "hold_dev_p90_mm": 149.6,
-    "hold_dev_max_mm": 191.8,
-    "hold_rot_max_deg": 15.2,
-    "place_dev_mm": 136.5
+    "hold_dev_p90_mm": 152.4,
+    "hold_dev_max_mm": 190.8,
+    "hold_rot_max_deg": 15.4,
+    "place_dev_mm": 135.9
    },
    "check": {
     "passed": false,
@@ -78,15 +78,15 @@
    "holding": [
     {
      "hand": "right",
-     "start": 61,
-     "end": 164
+     "start": 64,
+     "end": 156
     }
    ],
    "carrying": [
     {
      "hand": "right",
-     "start": 67,
-     "end": 165
+     "start": 69,
+     "end": 157
     }
    ],
    "counter": {
@@ -102,9 +102,9 @@
    },
    "track": {
     "hold_dev_p50_mm": 0.0,
-    "hold_dev_p90_mm": 2.4,
+    "hold_dev_p90_mm": 3.9,
     "hold_dev_max_mm": 9.6,
-    "hold_rot_max_deg": 3.4,
+    "hold_rot_max_deg": 5.0,
     "place_dev_mm": 0.1
    },
    "check": {
@@ -129,24 +129,24 @@
     {
      "hand": "left",
      "start": 69,
-     "end": 199
+     "end": 202
     },
     {
      "hand": "right",
-     "start": 103,
-     "end": 241
+     "start": 105,
+     "end": 220
     }
    ],
    "carrying": [
     {
      "hand": "left",
      "start": 70,
-     "end": 195
+     "end": 199
     },
     {
      "hand": "right",
-     "start": 105,
-     "end": 243
+     "start": 107,
+     "end": 220
     }
    ],
    "counter": {
@@ -162,10 +162,10 @@
    },
    "track": {
     "hold_dev_p50_mm": 0.0,
-    "hold_dev_p90_mm": 3.2,
-    "hold_dev_max_mm": 16.9,
-    "hold_rot_max_deg": 3.2,
-    "place_dev_mm": 1.7
+    "hold_dev_p90_mm": 0.0,
+    "hold_dev_max_mm": 17.0,
+    "hold_rot_max_deg": 1.3,
+    "place_dev_mm": 0.0
    },
    "check": {
     "passed": true,

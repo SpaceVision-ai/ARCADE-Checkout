@@ -209,7 +209,7 @@ leak. With `--release`:
   `rejected`. Boundary episodes pass the check but straddle two time blocks, so they belong to
   none of `train`, `val` and `test`.
 
-Full FFW-SH5 dataset: train 66, val 10, test 8, boundary 0 and rejected 27 episodes (`rejected` is
+Full FFW-SH5 dataset: train 67, val 10, test 9, boundary 2 and rejected 23 episodes (`rejected` is
 `84:111`). To train on passing episodes only, select the `train` range, or filter the episodes
 metadata on `check_passed`.
 

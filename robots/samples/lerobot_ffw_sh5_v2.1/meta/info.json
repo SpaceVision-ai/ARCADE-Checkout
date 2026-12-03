@@ -2,7 +2,7 @@
     "codebase_version": "v2.1",
     "robot_type": "ffw_sh5_rev1",
     "total_episodes": 3,
-    "total_frames": 954,
+    "total_frames": 818,
     "total_tasks": 2,
     "total_videos": 0,
     "total_chunks": 1,

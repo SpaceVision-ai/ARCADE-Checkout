@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.1
+
+Processed 2026-12-03. Only ARCADE-Checkout-FFW-SH5 changes; it is retargeted again from the same
+ARCADE-Checkout-Human 1.1.0 release. ARCADE-Checkout-UR10e and ARCADE-Checkout-G1 stay at 1.1.0. The data
+format, the robot-side check rules and the sample episodes are unchanged.
+
+* **Fingers against each other while holding.** The grasp solution for each hold is checked against every
+  pair of finger links, including links that come into contact only after the fingers close; before, only the
+  pairs close at the start were checked.
+* **Grasps that also clear the surface at the pick.** Among the possible grasps, the one that keeps the hand
+  above the surface the product rests on is preferred at the pick as well as at the release.
+* **Releases that follow the shopper's last sideways push.** When the shopper slides the product into place
+  before letting go, the product follows that path as the fingers open, instead of dropping straight down.
+
+| ARCADE-Checkout-FFW-SH5 | 1.1.0 | 1.1.1 |
+|---|---|---|
+| episodes released | 111 | 111 |
+| pass the robot-side check | 84 | 88 |
+| `product_path` / `finger_self_collision` fails | 9 / 5 | 6 / 1 |
+| steps (passing) | 26,303 (19,411) | 26,321 (20,130) |
+| splits train / val / test / boundary | 66 / 10 / 8 / 0 | 67 / 10 / 9 / 2 |
+
+59 episodes now pass the check on all three robots (57 in 1.1.0). The 1.1.0 data stays available as the
+`v1.1.0` revision of the Hugging Face dataset.
+
 ## 1.1.0
 
 Processed 2026-11-25 (FFW-SH5: 2026-12-02; UR10e: 2026-12-01). All three robot datasets are rebuilt from ARCADE-Checkout-Human 1.1.0.

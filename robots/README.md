@@ -4,7 +4,7 @@
 
 **Human checkout demonstrations retargeted to robots, as state-only LeRobot datasets: the ROBOTIS AI Worker (FFW-SH5), two UR10e arms with Robotiq 2F-140 grippers, and the Unitree G1 humanoid with Dex3-1 hands.**
 
-[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE) [![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE-DATA) [![release 1.1.0](https://img.shields.io/badge/release-1.1.0-green.svg)](CHANGELOG.md) [![python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/) [![LeRobot v3.0 and v2.1](https://img.shields.io/badge/LeRobot-v3.0%20%C2%B7%20v2.1-orange.svg)](https://github.com/huggingface/lerobot)
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE) [![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE-DATA) [![release 1.1.1](https://img.shields.io/badge/release-1.1.1-green.svg)](CHANGELOG.md) [![python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/) [![LeRobot v3.0 and v2.1](https://img.shields.io/badge/LeRobot-v3.0%20%C2%B7%20v2.1-orange.svg)](https://github.com/huggingface/lerobot)
 
 [![Hugging Face: SpaceVision-AI](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-SpaceVision--AI-FFD21E.svg)](https://huggingface.co/SpaceVision-AI)
 
@@ -31,7 +31,7 @@ parts of the [ARCADE-Checkout repository](..):
 
 | robot | `robot_type` | state / action | episodes released | pass the robot-side check | sample |
 |---|---|---|---|---|---|
-| ROBOTIS AI Worker FFW-SH5: swerve base, lift, 2 × 7-DoF arms, 2 × 20-joint hands, 2-DoF head | `ffw_sh5_rev1` | 60-D | 111 | 84 | `samples/lerobot_ffw_sh5_v3.0` |
+| ROBOTIS AI Worker FFW-SH5: swerve base, lift, 2 × 7-DoF arms, 2 × 20-joint hands, 2-DoF head | `ffw_sh5_rev1` | 60-D | 111 | 88 | `samples/lerobot_ffw_sh5_v3.0` |
 | two Universal Robots UR10e arms with Robotiq 2F-140 grippers, fixed bases ([details](#two-ur10e--robotiq-2f-140)) | `ur10e_2f140_dual` | 14-D | 110 | 85 | `samples/lerobot_ur10e_2f140_v3.0` |
 | Unitree G1 humanoid (29 body joints, free-floating pelvis) with Dex3-1 three-finger hands, standing on a 0.35 m step ([details](#unitree-g1--dex3-1)) | `unitree_g1_dex3` | 50-D | 111 | 95 | `samples/lerobot_g1_dex3_v3.0` |
 
@@ -128,10 +128,10 @@ def phases(frame, holding, fade=6):
     ph[holding] = 2
     return ph                                            # (steps, 2): left, right
 
-ph = phases(frame[episode == 1], holding[episode == 1])  # J03826_left, left hand: 0 steps 0-61, 1 62-68, 2 69-198, 3 199-419
+ph = phases(frame[episode == 1], holding[episode == 1])  # J03826_left, left hand: 0 steps 0-61, 1 62-68, 2 69-201, 3 202-279
 ```
 The steps in which both hands are in phase 2 are the hand-over (here the right hand holds from
-step 103, so both hold during steps 103–198). The home transitions are in the raw outputs
+step 105, so both hold during steps 105–201). The home transitions are in the raw outputs
 (`<hand>__w`, `<hand>__win`, [docs/FORMAT.md](docs/FORMAT.md)).
 </details>
 
@@ -143,10 +143,10 @@ root = "samples/lerobot_ffw_sh5_v3.0"
 info = json.load(open(f"{root}/meta/info.json"))
 names = info["features"]["observation.state"]["names"]
 t = pq.read_table(f"{root}/data/chunk-000/file-000.parquet")
-state = np.array(t.column("observation.state").to_pylist())     # (954, 60), columns = names
+state = np.array(t.column("observation.state").to_pylist())     # (818, 60), columns = names
 episode = np.array(t.column("episode_index").to_pylist())
 a, b = map(int, info["splits"]["train"].split(":"))             # "0:2": the passing episodes
-state[(episode >= a) & (episode < b)]                           # (656, 60)
+state[(episode >= a) & (episode < b)]                           # (511, 60)
 ```
 </details>
 
@@ -200,7 +200,7 @@ on a real robot as is: there is no physics validation and no execution on hardwa
 | | |
 |---|---|
 | **In this directory now** | `samples/`: the same 3 episodes for every robot (`J02562_right`, `J03826_left`, `J00601_right`), each in LeRobot v3.0 and v2.1 plus the raw outputs. `J00601_right` is rejected on all three robots (FFW-SH5: `idle_hand`, `product_path`; UR10e: `product_shift`; G1: `not_gripping`), UR10e also rejects `J03826_left` (`arm_self_contact`) and G1 also rejects `J02562_right` (`not_gripping`). Also the exporter, the renderer and the robot description fetchers |
-| **Full dataset** | FFW-SH5: 111 episodes (84 pass), 26,303 steps, LeRobot 14 MB (v3.0) / 18 MB (v2.1), raw outputs 12 MB. UR10e: 110 episodes (85 pass), 96,420 steps, LeRobot 13 MB (v3.0) / 16 MB (v2.1), raw outputs 13 MB. G1: 111 episodes (95 pass), 14,107 steps, LeRobot 8 MB (v3.0) / 10 MB (v2.1), raw outputs 5 MB. On Hugging Face, gated access: [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5), [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e), [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1) |
+| **Full dataset** | FFW-SH5: 111 episodes (88 pass), 26,321 steps, LeRobot 14 MB (v3.0) / 18 MB (v2.1), raw outputs 12 MB. UR10e: 110 episodes (85 pass), 96,420 steps, LeRobot 13 MB (v3.0) / 16 MB (v2.1), raw outputs 13 MB. G1: 111 episodes (95 pass), 14,107 steps, LeRobot 8 MB (v3.0) / 10 MB (v2.1), raw outputs 5 MB. On Hugging Face, gated access: [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5), [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e), [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1) |
 | **Good for** | prototyping and evaluating state-based policies for a mobile bimanual humanoid with dexterous hands, two industrial arms with parallel grippers, or a whole-body humanoid with three-finger hands (the stock LeRobot trainer runs on all three as is); language-conditioned variants of one task family; retargeting research, including on the episodes a robot fails (the `rejected` split names the failed rules) |
 | **Limits** | the trajectories are kinematic: no physics validation is part of this release, and they were not executed on a robot ([Hands and grippers](#hands-and-grippers)) · one shopper, one session, 5 products · product mass and friction are not measured · the G1 stands on a 0.35 m step ([G1](#unitree-g1--dex3-1)) |
 
@@ -232,20 +232,20 @@ the product. Both are 1 during a hand-over.
 | | figure | what it means |
 |---|---|---|
 | Robot | ROBOTIS AI Worker FFW-SH5 (`robot_type` `ffw_sh5_rev1`): swerve base, lift, 2 × 7-DoF arms, 2 × HX5-D20 hands (20 joints each), 2-DoF head. Description fetched from [`ROBOTIS-GIT/ai_worker@9bc7f7b`](retarget/robotis_ffw_sh5/README.md) | the upstream robot model, not redistributed here |
-| Episodes | **111 released, 84 pass** the robot-side check; 26,303 steps at 20 fps (19,411 in the passing episodes); 142 / 227 / 420 steps per episode (min / median / max) | the released episodes are the ARCADE-Checkout-Human episodes that pass the human check: 55 hand-to-hand passes, 12 both-hands holds, 43 one-hand, 1 picked up twice |
+| Episodes | **111 released, 88 pass** the robot-side check; 26,321 steps at 20 fps (20,130 in the passing episodes); 144 / 227 / 423 steps per episode (min / median / max) | the released episodes are the ARCADE-Checkout-Human episodes that pass the human check: 55 hand-to-hand passes, 12 both-hands holds, 43 one-hand, 1 picked up twice |
 | State and action | `observation.state` / `action`: 60-D joint positions. `arm_l` 0–6 · `arm_r` 7–13 · `finger_l` 14–33 · `finger_r` 34–53 · `head` 54–55 · `lift` 56 · `base x, y, yaw` 57–59 ([table](docs/FORMAT.md#state-and-action-layout-60-d)) | the action is the next state: position targets, the usual setup for action-chunking policies |
 | Product state | `observation.environment_state`: product pose (7-D) + `left_holding`, `right_holding` (2D; both 1 during a hand-over) | a state-based policy knows where the product is without a camera |
 | Tasks | 12 hand-specific language tasks, one per episode (12 among the passing episodes) | e.g. *"Pick up the bottle … with the left hand, pass it to the right hand, and put it down."* |
 | Speed | the timeline is slowed where the arm cannot follow | `source_frame` maps each step to its human frame |
 | Links to the human data | `source_frame` per step, `source_episode_id` per episode | any step can be traced back to the ARCADE-Checkout-Human frame it was made from |
-| Splits | time blocks over the passing episodes: train 66 / val 10 / test 8 (no boundary episodes); rejected 27 | no session frame is shared between train, val and test; random splits would leak, because episodes overlap in time |
+| Splits | time blocks over the passing episodes: train 67 / val 10 / test 9 (+2 boundary episodes, in no split); rejected 23 | no session frame is shared between train, val and test; random splits would leak, because episodes overlap in time |
 
 ## Quality: FFW-SH5
 
 | | result | what it means |
 |---|---|---|
 | robot-side check | 84 of the 111 released episodes pass an automatic check of the robot motion: finger self-collision and finger speed, a hand in the product before the grasp or after the release, a hand below the counter top, overlapping hands, an idle hand touching the working one, arm-branch flips, a grasp whose fingers do not reach the product surface, the carried product leaving the hand or the human product path | `check_passed` per episode; the passing episodes have none of these failures ([rules](docs/RETARGETING_FFW_SH5.md#robot-side-check)) |
-| failed rules | `product_path` 9, `hand_overlap` 7, `finger_self_collision` 5, `idle_hand` 5, `arm_branch` 2, `touch_after_release` 2, `finger_speed` 1, `grasp_contact` 1 (episodes; an episode can fail several) | `check_failed` per episode lists them; the 27 failing episodes are the `rejected` split |
+| failed rules | `hand_overlap` 7, `product_path` 6, `idle_hand` 5, `arm_branch` 2, `touch_after_release` 2, `finger_self_collision` 1, `finger_speed` 1, `grasp_contact` 1 (episodes; an episode can fail several) | `check_failed` per episode lists them; the 23 failing episodes are the `rejected` split |
 | product | attached to the robot hand while carried; a passing episode has no run of 5 or more steps, within the first or last 15 steps of a carry, in which it is more than 30 mm from the human product path; mid-carry it follows what the arm can reach (`PREFIX_obj.json -> track`) | the product does not move inside the robot hand, and it travels much as it did with the shopper |
 | joint limits | `tests/test_retarget_sample.py` checks on the sample that every arm joint value is within the URDF limits | |
 | robot model | the links of the MuJoCo model used for the preview video agree with the URDF to 0.0001 mm over 1,000 random configurations | the preview video shows the same kinematics as the data |

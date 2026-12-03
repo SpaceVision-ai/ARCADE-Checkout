@@ -113,25 +113,25 @@ Result on the 111 released episodes:
 | | episodes |
 |---|---|
 | released | 111 |
-| pass the check | 84 |
-| fail the check (the `rejected` split) | 27 |
-| fail `product_path` | 9 |
+| pass the check | 88 |
+| fail the check (the `rejected` split) | 23 |
+| fail `product_path` | 6 |
 | fail `hand_overlap` | 7 |
-| fail `finger_self_collision` | 5 |
+| fail `finger_self_collision` | 1 |
 | fail `idle_hand` | 5 |
 | fail `arm_branch` | 2 |
 | fail `touch_after_release` | 2 |
 | fail `finger_speed` | 1 |
 | fail `grasp_contact` | 1 |
 
-An episode can fail several rules, so the rule counts add up to more than 27. The time splits of
-the passing episodes are train 66, val 10 and test 8; none falls on a block boundary.
+An episode can fail several rules, so the rule counts add up to more than 23. The time splits of
+the passing episodes are train 67, val 10 and test 9; 2 fall on a block boundary and are in no split.
 
 ## Figures
 
-| | released (111 episodes) | passing (84 episodes) |
+| | released (111 episodes) | passing (88 episodes) |
 |---|---|---|
-| output steps at 20 fps | 26,303 | 19,411 |
+| output steps at 20 fps | 26,321 | 20,130 |
 | language tasks | 12 | 12 |
 
 * **Steps per episode:** 142 / 227 / 420 (min / median / max).

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this dataset or code, please cite it as below."
 title: "ARCADE-Checkout: robot-learning data for retail checkout, built from real human demonstrations"
-version: "1.1.0"
+version: "1.1.1"
 type: dataset
 abstract: >-
   Human data (ARCADE-Checkout-Human): 3D human hand-object demonstrations at a self-checkout counter (body, hands,

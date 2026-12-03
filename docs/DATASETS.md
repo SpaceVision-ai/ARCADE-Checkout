@@ -1,7 +1,7 @@
 # Datasheets
 
 The datasets are on Hugging Face with **gated access** (request access on the dataset page):
-[ARCADE-Checkout-Human](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-Human) · [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5) · [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e) · [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1). They are updated to 1.1.0 as part of this release. The repository also ships a
+[ARCADE-Checkout-Human](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-Human) · [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5) · [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e) · [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1). They are at 1.1.0, except ARCADE-Checkout-FFW-SH5 at 1.1.1. The repository also ships a
 small sample of each dataset in the exact release format: 4 human episodes and the same 3 episodes for every robot
 ([`human/samples`](../human/samples), [`robots/samples`](../robots/samples)). The datasets and the samples are
 licensed under [CC BY-NC 4.0](../LICENSE-DATA) (non-commercial use with attribution). The product textures are
@@ -11,7 +11,7 @@ All four datasets are built from one human reconstruction, the ARCADE-Checkout-H
 episodes, the same hand and product poses, the same holding labels and the same counter. Every episode is released
 and labelled by an automatic check (`check_passed`, `check_failed`): the **quality check** for the human data, a
 **robot-side check** for each robot. Training splits use only the passing episodes; the others are listed as
-`rejected`. 57 episodes pass the check on all three robots.
+`rejected`. 59 episodes pass the check on all three robots.
 
 ## ARCADE-Checkout-Human: human demonstrations
 
@@ -39,13 +39,13 @@ and labelled by an automatic check (`check_passed`, `check_failed`): the **quali
 |---|---|
 | Description | ARCADE-Checkout-Human episodes retargeted to the ROBOTIS AI Worker FFW-SH5, as a state-only LeRobot dataset |
 | Source | ARCADE-Checkout-Human 1.1.0 (recorded in the raw outputs, `PREFIX_ik.json -> release`) |
-| Selection | Every human episode that passes the quality check is released: 111. An automatic robot-side check of the robot motion (finger self-collision and speed, touching the product before the grasp or after the release, the counter, hand overlap, the idle hand, arm-branch flips, the product in the hand and on its path, grasp contact) labels each episode (`check_passed`, `check_failed`): 84 pass. The `train`, `val` and `test` splits use the passing episodes; the 27 others are in the `rejected` split. Rules failed (an episode can fail several): `product_path` 9, `hand_overlap` 7, `finger_self_collision` 5, `idle_hand` 5, `arm_branch` 2, `touch_after_release` 2, `finger_speed` 1, `grasp_contact` 1 ([rules](../robots/docs/RETARGETING_FFW_SH5.md#robot-side-check)) |
+| Selection | Every human episode that passes the quality check is released: 111. An automatic robot-side check of the robot motion (finger self-collision and speed, touching the product before the grasp or after the release, the counter, hand overlap, the idle hand, arm-branch flips, the product in the hand and on its path, grasp contact) labels each episode (`check_passed`, `check_failed`): 88 pass. The `train`, `val` and `test` splits use the passing episodes; the 23 others are in the `rejected` split. Rules failed (an episode can fail several): `hand_overlap` 7, `product_path` 6, `idle_hand` 5, `arm_branch` 2, `touch_after_release` 2, `finger_self_collision` 1, `finger_speed` 1, `grasp_contact` 1 ([rules](../robots/docs/RETARGETING_FFW_SH5.md#robot-side-check)) |
 | Owner | SpaceVision AI |
-| Version | 1.1.0, processed 2026-12-02 |
+| Version | 1.1.1, processed 2026-12-03 |
 | Intended use | Training and evaluating state-based manipulation policies for a mobile bimanual humanoid with dexterous hands; retargeting research |
 | Out of scope | Running policies on hardware without physical validation |
 | Generation | Kinematic retargeting. The robot hands follow the human hand pose and finger shape frame by frame, and inverse kinematics solves the arms and the mobile base on the ROBOTIS URDF (lift fixed, elbows bent by at least 25°). During a hold the fingers are solved onto the product surface, thumb opposite the fingers, starting from the human finger pose; while the product is carried the hand keeps that grasp until the shopper re-grips (the robot re-grips at the same time, also during a hand-over) and the product is attached to the robot hand; at a release the fingers peel off and the hand lifts away before retreating. No teleoperation, no learned model; not executed on a robot |
-| Content | 111 episodes, 26,303 steps at 20 fps; the 84 passing episodes have 19,411 steps. 142 / 227 / 420 steps per episode (min / median / max). 60-D joint state and action, 9-D product state (pose, `left_holding`, `right_holding`), 12 language tasks (12 among the passing episodes). Time splits: train 66 / val 10 / test 8 (no boundary episodes) / rejected 27 |
+| Content | 111 episodes, 26,321 steps at 20 fps; the 88 passing episodes have 20,130 steps. 144 / 227 / 423 steps per episode (min / median / max). 60-D joint state and action, 9-D product state (pose, `left_holding`, `right_holding`), 12 language tasks (12 among the passing episodes). Time splits: train 67 / val 10 / test 9 (+2 boundary episodes, in no split) / rejected 23 |
 | Format | LeRobot codebase v3.0 and v2.1 (parquet), plus the raw retargeting outputs (npz). Code: [`robots/`](../robots) |
 | Size | LeRobot 14 MB (v3.0) / 18 MB (v2.1); raw outputs 12 MB |
 | Privileged state | `observation.environment_state` holds the product pose (the reconstructed human product path, attached to the robot hand while it carries) and the holding flags. It is not an independent measurement, and a real robot would need its own perception to get it. There are no images |
