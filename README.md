@@ -269,12 +269,12 @@ The pass in the video above (`J03826_left`, in the samples), from
 `interaction/<hand>/holding` in the human sample and from `left_holding`, `right_holding` and
 `source_frame` in the FFW-SH5 sample ([code](robots/README.md#load-the-sample-with-lerobot)):
 
-| hand | human frames (168) | FFW-SH5 steps (420) |
+| hand | human frames (168) | FFW-SH5 steps (280) |
 |---|---|---|
-| left (picks up, passes) | 0: 0–37 · 1: 38–43 · 2: 44–113 · 3: 114–167 | 0: 0–61 · 1: 62–68 · 2: 69–198 · 3: 199–419 |
-| right (takes over, puts down) | 0: 0–37 · 1: 38–43 · 3: 44–58 · 2: 59–127 · 3: 128–167 | 0: 0–61 · 1: 62–68 · 3: 69–102 · 2: 103–240 · 3: 241–419 |
+| left (picks up, passes) | 0: 0–37 · 1: 38–43 · 2: 44–113 · 3: 114–167 | 0: 0–61 · 1: 62–68 · 2: 69–201 · 3: 202–279 |
+| right (takes over, puts down) | 0: 0–37 · 1: 38–43 · 3: 44–58 · 2: 59–127 · 3: 128–167 | 0: 0–61 · 1: 62–68 · 3: 69–104 · 2: 105–219 · 3: 220–279 |
 
-- **Both hands hold during the hand-over**: human frames 59–113, robot steps 103–198.
+- **Both hands hold during the hand-over**: human frames 59–113, robot steps 105–201.
 - **Which of the two hands the product moves with** is the carrying interval (human `interaction/<hand>/carrying`; FFW-SH5 raw
   outputs `obj_carrier`).
 - **Whether the product changes hands is a property of the episode**, not a phase: `task_kind` and the language task record it.

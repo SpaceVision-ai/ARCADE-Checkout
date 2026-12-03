@@ -134,7 +134,7 @@ the passing episodes are train 67, val 10 and test 9; 2 fall on a block boundary
 | output steps at 20 fps | 26,321 | 20,130 |
 | language tasks | 12 | 12 |
 
-* **Steps per episode:** 142 / 227 / 420 (min / median / max).
+* **Steps per episode:** 144 / 227 / 423 (min / median / max).
 * **Speed:** the timeline is slowed where the arm cannot follow; `source_frame` maps every step to
   its human frame.
 * **Product:** the released product path rides in the robot hand, so between grasp and release it
