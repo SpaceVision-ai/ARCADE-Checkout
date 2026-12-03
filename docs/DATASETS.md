@@ -28,8 +28,8 @@ and labelled by an automatic check (`check_passed`, `check_failed`): the **quali
 | Content | 114 episodes, 17,188 episode frames from 8,969 unique session frames (7.5 min of [unique session time](GLOSSARY.md); episodes overlap). Of the 111 passing episodes: 55 hand-to-hand passes, 12 both-hands holds, 43 one-hand, 1 picked up twice. 23 body joints, 21 landmarks per hand, wrist SE(3), product 6-DoF, 424 grasp/release events, per-hand holding and carrying intervals, segmentation masks (3 views), 5 product meshes (`bottle_a`, `bottle_b`, `bottle_c`, `box_flat`, `box_long`) with de-identified textures |
 | Format | HDF5 + JSON + OBJ/MTL/PNG + PNG masks (one zip per episode). Reader, validator, quality summary and renderer: [`human/`](../human) |
 | Size | core 40 MB without the masks. Masks for every episode (42,482 files, 430 MB) are in the Hugging Face release; the repository ships masks only for the sample episodes |
-| RGB video | RGB video is not part of the release. For recordings whose participants consented to sharing, it can be provided on request, after consultation and de-identification |
-| Camera calibration | Camera intrinsics and extrinsics are not released |
+| RGB video | RGB video is not part of the release. For recordings whose participants consented to sharing, it is available under a license agreement, after de-identification |
+| Camera calibration | Camera intrinsics and extrinsics are not released; they are available under a license agreement |
 | Product mass and friction | Not measured |
 | Limitations | One shopper, one session, 5 products. Frames and episodes come from one person in one session and are not independent samples: do not compute error bars as if each frame or episode were an independent draw, and do not draw conclusions across people or sites. No scan events. No motion-capture reference exists: the mask IoU measures agreement with the masks the pose was fitted to, which is self-consistency, not accuracy against an independent ground truth. The carried product pose is constrained by the hand, so in-hand rotation of the product is under-represented |
 

@@ -2,14 +2,15 @@
 
 # ARCADE-Checkout
 
-Markerless human demonstrations at a self-checkout counter, reconstructed in 3D and retargeted to
-three robots as LeRobot datasets.
+**Real checkout work by people, captured with no teleoperation and nothing to wear,<br>
+reconstructed in 3D and retargeted to the robot you use.**
 
-3D hands, body and product 6-DoF, and every grasp, release and hand-over, labelled to the frame.
+Already on three: a dexterous humanoid, two industrial arms and a whole-body humanoid, as LeRobot datasets.<br>
+3D hands, body and product 6-DoF, and every grasp, release and hand-over between the two hands, labelled to the frame.
 
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE) [![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE-DATA) [![release 1.1.0](https://img.shields.io/badge/release-1.1.0-green.svg)](docs/DATASETS.md) [![python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/) [![LeRobot v3.0 and v2.1](https://img.shields.io/badge/LeRobot-v3.0%20%C2%B7%20v2.1-orange.svg)](https://github.com/huggingface/lerobot)
 
-[Request a commercial evaluation](mailto:contact@space-vision.ai?subject=ARCADE-Checkout%20evaluation) · [Get the research data on Hugging Face](https://huggingface.co/SpaceVision-AI)
+**[① Try the free sample](https://huggingface.co/SpaceVision-AI)** &nbsp;→&nbsp; **② Check it your way** &nbsp;→&nbsp; **[③ License the full dataset: 30+ products and growing](#from-free-sample-to-licensed-dataset)**
 
 <img src="robots/docs/media/human_vs_robot.webp" width="100%" alt="A recorded shopper passes a bottle from the left hand to the right hand; the same episode retargeted to the FFW-SH5 robot">
 
@@ -18,70 +19,133 @@ hands and product pose. Right: the same episode on the ROBOTIS FFW-SH5 humanoid,
 
 </div>
 
-ARCADE-Checkout is a self-checkout dataset: a shopper picks products up from the counter, inspects
-them, passes them between hands and puts them down. This release shows what our pipeline
-produces: one session with one shopper and 5 products, recorded at a self-checkout counter set up in
-our lab.
+## In 30 seconds
+
+| 114 | 3 | 30+ | 10+ | 4,600+ |
+|:---:|:---:|:---:|:---:|:---:|
+| episodes in the free sample,<br>111 pass the quality check | robots, built from<br>the same human release | products in the licensed<br>dataset (5 in the sample) | people in the licensed<br>dataset (1 in the sample) | episodes in the licensed<br>dataset, growing ([license it](#from-free-sample-to-licensed-dataset)) |
+
+| | |
+|---|---|
+| **What it is** | People handling products at a self-checkout counter, reconstructed in 3D: body, both hands (21 landmarks each), the product's 6-DoF pose, and every grasp, release and hand-over, to the frame.<br>Filmed by four fixed cameras, with nothing to wear. |
+| **What is different** | • **The real task** at its real pace, not a teleoperated stand-in<br>• **Natural two-handed motion**: half of the episodes pass the product between hands<br>• **One human recording, many robots**: the same episodes are already retargeted to three very different robots, and to yours on order<br>• **Every episode carries an automatic check**: nothing is hidden |
+| **What you can do today** | Load the robot data with the stock LeRobot tools in one line ([Hugging Face](https://huggingface.co/SpaceVision-AI), gated, CC BY-NC 4.0), or look at the samples in this repository |
+| **What we do for you** | Record your products at your counter, and retarget the demonstrations to your robot: you do not have to rebuild our robot setup ([work with us](#work-with-us)) |
+
+## Why it is useful
+
+### 1 · Real checkout handling, captured without teleoperation
+
+- **Teleoperation does not scale**, and ordinary human video has no 3D and no robot actions.
+- **Here a person does the checkout work itself**: picks a product up, turns it over, passes it from one hand to the other and puts it down, one product after another.
+- **Nothing to wear**: no headset, gloves or markers.
+- **Natural timing**: reach, grasp and release keep their natural timing, and both hands are used the way people use them.
+
+### 2 · One human recording, many robots
+
+- **Each recording is reconstructed once**, then retargeted.
+- **Three robots that share almost nothing**, all built from the same human release:
+  - **ROBOTIS FFW-SH5**: a mobile humanoid with 20-joint dexterous hands
+  - **UR10e + Robotiq 2F-140**: two fixed industrial arms with parallel grippers
+  - **Unitree G1**: a whole-body humanoid with three-finger hands, standing on a step
+- **57 episodes pass the check on all three robots.**
+- **Adding a robot means another retargeting**, not another recording.
+- **Every robot step keeps the session frame** of the human frame it came from.
+
+<table>
+<tr>
+<td width="50%"><img src="robots/docs/media/ur10e_human_vs_robot.webp" width="100%" alt="The recorded shopper and the same episode on two UR10e arms with Robotiq 2F-140 grippers"></td>
+<td width="50%"><img src="robots/docs/media/g1_human_vs_robot.webp" width="100%" alt="The recorded shopper and the same episode on the Unitree G1 humanoid with Dex3-1 hands"></td>
+</tr>
+<tr>
+<td><sub>The same recordings on two UR10e arms with Robotiq 2F-140 grippers (<a href="robots/docs/RETARGETING_UR10E.md">how</a>)</sub></td>
+<td><sub>and on the Unitree G1 with Dex3-1 hands, standing on a step (<a href="robots/docs/RETARGETING_G1.md">how</a>)</sub></td>
+</tr>
+</table>
+
+### 3 · Checked, honest data
+
+- **Every episode is released with the result of an automatic check**, for the human data and for each robot (`check_passed`, `check_failed` with the rules it fails).
+- **Training splits use the passing episodes**; the others stay in the files so you can see what fails and why.
+
+### What you get
+
+| | |
+|---|---|
+| **per frame** | 3D body (23 joints), 21 landmarks per hand, wrist pose, product 6-DoF and its agreement with the camera masks |
+| **per episode** | grasp, release and hand-over events; per-hand holding and carrying intervals; a language task; the check result |
+| **per release** | product meshes, time splits without leakage, LeRobot v3.0 and v2.1, raw outputs |
+
+## From free sample to licensed dataset
+
+**This release is a free sample of a much larger dataset that you can license today.**
+Check the sample with your own tools. If it fits your work, write to us: before you decide, we send the licensed data's product list,
+its counts and check results, and preview episodes from it.
+
+| ① Try the free sample | ② Check it your way | ③ License the full dataset |
+|---|---|---|
+| 114 episodes on [Hugging Face](https://huggingface.co/SpaceVision-AI) and in this repository, free for non-commercial research | same layout, same checks and same robots as the licensed data: load it with LeRobot, replay it, read every check result | **30+ products, 10+ people, 4,600+ episodes, and growing**; **research license from $2,000**, RGB video and camera calibration included; volume and format agreed with you: **[contact us](mailto:contact@space-vision.ai?subject=ARCADE-Checkout%20license)** |
+
+| | free sample (release 1.1.0) | **licensed dataset** |
+|---|---|---|
+| **recordings** | 1 session | **360+ recordings** |
+| **people** | 1 shopper | **10+ people** |
+| **products** | 5 | **30+**, more added over time |
+| **episodes** | 114 (111 pass the quality check) | **4,600+**, each with its automatic check |
+| **robots** | FFW-SH5, two UR10e + 2F-140, G1 + Dex3-1 | the same three, or **your robot**, retargeted per order |
+| **license** | CC BY-NC 4.0, gated access | **research license from $2,000**: the recordings processed so far, as they are today (3D hands, body, product 6-DoF and frame-level labels, and the robot trajectories computed so far, each episode with its check) |
+| **RGB video and camera calibration** | not released | **included for research use** (RGB de-identified) |
+| **use** | non-commercial research | use in your publications and release models trained on it (citing ARCADE-Checkout); the data and labels derived from it may not be redistributed |
+| **other licenses** | — | **consortium license**: shared among the members of a research consortium for the project period · **company evaluation license**: time-limited internal evaluation, credited toward a commercial license |
+| **quoted separately** | — | commercial use, custom datasets (your products, site, robot or volume), and our reconstruction and retargeting models |
+| **before you buy** | everything in this repository | product list, counts and check results of the licensed data, and preview episodes, on request |
+
+- **A dataset that keeps growing**: new sessions and products keep being added. The research license covers the recordings processed when you license; later additions are agreed with you.
+- **Volume and format agreed with you**: which products, which robots, LeRobot v3.0 or v2.1, raw outputs, RGB video and camera calibration.
+- **Your products, your counter, your robot**: we also record and retarget to order.
+
+## Your robot, not ours
+
+- **Robots differ** in reach, hands, mounting and base, so a dataset made for one robot is hard to use on another.
+- **You do not have to match our setup: we adapt the data to yours.**
+- **The three robots in this release show the range**, each retargeted from the same human recordings, with its own robot-side check:
+
+| robot | adapted as |
+|---|---|
+| FFW-SH5 | a mobile base with a fixed lift and elbow limits |
+| two UR10e | two fixed arms re-timed toward their joint limits |
+| G1 | a humanoid placed on a step so that it reaches the counter like the shopper |
+
+**To get the demonstrations on your robot:**
+
+| you send us | you receive |
+|---|---|
+| • its description (URDF)<br>• how it stands at the counter (mount, base, counter height) | • the same episodes as joint trajectories for your robot<br>• in LeRobot format, each with its check |
+
+## Get the data
 
 | you want to … | how |
 |---|---|
-| use the data for non-commercial research | request access on [Hugging Face](https://huggingface.co/SpaceVision-AI) (gated access, [CC BY-NC 4.0](LICENSE-DATA)) |
-| evaluate it for a product, license more data, get data for your own site or robot, or you are not sure your use is non-commercial | write to [contact@space-vision.ai](mailto:contact@space-vision.ai?subject=ARCADE-Checkout) with your company, your robot (and whether you have its URDF) and what you want to use the data for ([work with us](#work-with-us)) |
+| **use the data for non-commercial research** | request access on [Hugging Face](https://huggingface.co/SpaceVision-AI) (gated access, [CC BY-NC 4.0](LICENSE-DATA)) |
+| **license the full dataset** (30+ products, 10+ people, growing, from $2,000), evaluate it for a product, get data for your own site or robot, or you are not sure your use is non-commercial | write to [contact@space-vision.ai](mailto:contact@space-vision.ai?subject=ARCADE-Checkout) with:<br>• your company<br>• your robot (and whether you have its URDF)<br>• what you want to use the data for<br>([work with us](#work-with-us)) |
 
 | | this release (public) | licensed data |
 |---|---|---|
-| recording | one session in our lab, one shopper (a SpaceVision AI employee who consented to being recorded and to the release; no images of the person are released), 5 products | recorded to order: more people, products and sessions, your site or counter |
-| size | 114 episodes, 7.5 min of unique session time (the episodes overlap in time) | agreed per order |
-| robots | FFW-SH5, dual UR10e + Robotiq 2F-140, G1 + Dex3-1 | these, or your robot |
-| license | CC BY-NC 4.0, gated access | commercial license |
+| **recording** | one session in our lab, 5 products<br>one shopper: a SpaceVision AI employee who consented to being recorded and to the release; no images of the person are released | the [licensed dataset](#from-free-sample-to-licensed-dataset): 30+ products, 10+ people, 360+ recordings, growing; recorded to order: more people, more products and sessions, your site or counter |
+| **size** | 114 episodes, 7.5 min of unique session time (the episodes overlap in time) | 4,600+ episodes, growing; volume and format agreed with you |
+| **robots** | FFW-SH5, dual UR10e + Robotiq 2F-140, G1 + Dex3-1 | these, or your robot |
+| **license** | CC BY-NC 4.0, gated access | research license from $2,000 (RGB video and camera calibration included, use in publications); commercial use quoted separately |
 
-## Why ARCADE-Checkout
+### Who it is for
 
-Don't teleoperate the checkout: watch people work it. Teleoperation doesn't scale, and ordinary
-human video has no 3D and no robot actions. So where does manipulation data come from?
+- **Robot foundation-model and policy teams**: human and robot trajectories of the same episodes, linked step by step through `source_frame`.
+- **Humanoid, dexterous-hand and cobot makers**: the same human motion on robots like yours.
+- **Simulation and synthetic-data teams**: real motion and product meshes to seed synthetic data.
+- **Research labs**: frame-level grasp, release and hand-over labels.
 
-From the work people already do with their hands. At a self-checkout counter a person picks a
-product up, turns it over, passes it from one hand to the other and puts it down, one product after
-another. ARCADE-Checkout records that behaviour with fixed third-person cameras, with no teleoperation and
-nothing to wear, and reconstructs each motion in 3D.
+---
 
-What starting from real checkout behaviour buys you:
-
-| | |
-|---|---|
-| The task itself, not a stand-in | The demonstrations are the handling a checkout robot would have to do (pick up, inspect, pass between hands, put down; scanning is not part of this release), in the order and at the pace a person does it, cut from one continuous session |
-| How people really use two hands | Half of the passing episodes pass the product from hand to hand, and others hold it with both hands: bimanual coordination that is hard to teleoperate |
-| Natural motion | The shopper wears no headset, gloves or markers and operates no robot, so reach, grasp and release keep their natural timing |
-| Retail products | Bottles and boxes with the dimensions of retail products, estimated from the recordings, each posed in 6-DoF at every frame |
-| One recording, many robots | The same human episodes are retargeted to a dexterous humanoid, a three-finger humanoid and two gripper arms; another robot means another retargeting, not another recording |
-
-One human reconstruction feeds three robots: a humanoid with 20-joint dexterous
-hands (ROBOTIS FFW-SH5), a whole-body humanoid with three-finger hands (Unitree G1) and two UR10e
-cobots with two-finger grippers. All three are built from the same human release, and 57 episodes
-pass the check on all three. Adding a robot means retargeting the same recordings, not recording
-again, and every robot step records the session frame of the human recording it came from.
-LeRobot format: load it with the stock tools.
-
-What you get:
-
-| | |
-|---|---|
-| Nothing to wear | Four fixed cameras watch the counter. The shopper wears no headset, gloves or markers, so the motion is natural, and the same camera setup can be installed at other counters |
-| Every product in 6-DoF | Each product is a mesh with dimensions estimated from the recordings and a de-identified texture, posed in 3D at every frame, with a per-frame score of how well the pose agrees with the camera masks |
-| Every grasp and release, to the frame | Per-hand grasp and release events, holding and carrying intervals, and hand-overs between the two hands in half of the episodes, labelled frame by frame |
-| Every episode, with its check | No episode is removed for failing a check: each episode carries the result of an automatic check (`check_passed`, `check_failed`), for the human data and for each robot |
-
-Who it is for:
-
-* Robot foundation model and policy teams: human and robot trajectories of the same episodes,
-  linked step by step through `source_frame`, in LeRobot format, for adapting what is learned from people to a specific
-  robot.
-* Humanoid, dexterous-hand and cobot makers: see the same human motion on robots like yours,
-  and what it would take to retarget it to yours.
-* Simulation and synthetic-data teams: real human motion to seed synthetic data, with
-  product meshes with dimensions estimated from the recordings.
-* Research labs: frame-level grasp, release and hand-over labels for hand–object and
-  retargeting research.
+<sub>**Reference** · [Repository](#what-is-in-this-repository) · [Start here](#start-here) · [Full datasets](#get-the-full-datasets) · [Episodes](#what-happens-in-an-episode) · [Checks](#every-episode-is-released-with-its-check) · [What you can use](#what-you-can-use-today) · [Key figures](#key-figures) · [Method](#how-the-data-is-made) · [License](#citation-and-license) · [Work with us](#work-with-us)</sub>
 
 ## What is in this repository
 
@@ -101,9 +165,11 @@ ARCADE-Checkout/
 └── data/                 the full datasets, once downloaded from Hugging Face (not in git)
 ```
 
+<sub>Every path in this file is relative to the repository root.</sub>
+
 ## Start here
 
-Every dataset ships a small sample in the exact release format (4 human episodes; the same 3 episodes on
+**Every dataset ships a small sample in the exact release format** (4 human episodes; the same 3 episodes on
 every robot), so one clone is enough:
 
 ```bash
@@ -113,27 +179,34 @@ pip install -e ./human -e ./robots      # both packages; LeRobot users need neit
 
 | you want to … | first step | time |
 |---|---|---|
-| train or evaluate a robot policy | [robots → Load the sample with LeRobot](robots/README.md#load-the-sample-with-lerobot): `LeRobotDataset("local/arcade_ffw_sh5", root="robots/samples/lerobot_ffw_sh5_v3.0", episodes=[0, 1])` (the passing sample episodes; on the dual UR10e and the G1 only episode 0 passes: `root="robots/samples/lerobot_ur10e_2f140_v3.0"` for the dual UR10e, `root="robots/samples/lerobot_g1_dex3_v3.0"` for the G1) | 5 min |
-| study human hand–object motion, or retarget it to your own robot | [human → Try it on the sample](human/README.md#try-it-on-the-sample): `arcade-human info human/samples/arcade_human_sample` | 2 min |
-| check the exact fields | [human data format](human/docs/FORMAT.md) · [robot data format](robots/docs/FORMAT.md) | 10 min |
-| decide whether ARCADE fits your project | [datasheets](docs/DATASETS.md), then the tables below | 5 min |
+| **train or evaluate a robot policy** | [robots → Load the sample with LeRobot](robots/README.md#load-the-sample-with-lerobot) (the call is below) | 5 min |
+| **study human hand–object motion**, or retarget it to your own robot | [human → Try it on the sample](human/README.md#try-it-on-the-sample): `arcade-human info human/samples/arcade_human_sample` | 2 min |
+| **check the exact fields** | [human data format](human/docs/FORMAT.md) · [robot data format](robots/docs/FORMAT.md) | 10 min |
+| **decide whether ARCADE fits your project** | [datasheets](docs/DATASETS.md), then the tables below | 5 min |
 
-Every path in this file is relative to the repository root.
+**Train or evaluate a robot policy, first step:**
+
+```python
+LeRobotDataset("local/arcade_ffw_sh5", root="robots/samples/lerobot_ffw_sh5_v3.0", episodes=[0, 1])   # the passing sample episodes
+```
+
+On the dual UR10e and the G1 only episode 0 passes: `root="robots/samples/lerobot_ur10e_2f140_v3.0"` for the dual UR10e,
+`root="robots/samples/lerobot_g1_dex3_v3.0"` for the G1.
 
 ## Get the full datasets
 
-The full datasets are on Hugging Face under [SpaceVision AI on Hugging Face](https://huggingface.co/SpaceVision-AI), with gated
-access: request access on a dataset's page, then log in once with `hf auth login` (`pip install huggingface_hub`).
-Download them into `data/` at the repository root. Git ignores it, and the examples in this repository use these paths.
-The Hugging Face datasets are updated to 1.1.0 as part of this release. The version of a download is in
-`meta/info.json -> release_version` (human) and `meta/arcade.json -> retarget.version` (robots: the human release they were built from).
+- **Where**: [SpaceVision AI on Hugging Face](https://huggingface.co/SpaceVision-AI), with gated access.
+- **Access**: request access on a dataset's page, then log in once with `hf auth login` (`pip install huggingface_hub`).
+- **Download into `data/`** at the repository root. Git ignores it, and the examples in this repository use these paths.
+- **Version**: the Hugging Face datasets are updated to 1.1.0 as part of this release. The version of a download is in
+  `meta/info.json -> release_version` (human) and `meta/arcade.json -> retarget.version` (robots: the human release they were built from).
 
 | dataset | on Hugging Face | download into | contents |
 |---|---|---|---|
-| human | [ARCADE-Checkout-Human](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-Human) | `data/ARCADE-Checkout-Human` | `data/`, `meta/`, `objects/` (40 MB); `segmentation/`: the masks for every episode, one zip per episode (430 MB) |
-| ROBOTIS FFW-SH5 | [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5) | `data/ARCADE-Checkout-FFW-SH5` | LeRobot v3.0 (`data/`, `meta/`) and the raw outputs (`raw/`) |
-| Dual UR10e + Robotiq 2F-140 | [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e) | `data/ARCADE-Checkout-UR10e` | the same layout |
-| Unitree G1 + Dex3-1 | [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1) | `data/ARCADE-Checkout-G1` | the same layout |
+| **human** | [ARCADE-Checkout-Human](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-Human) | `data/ARCADE-Checkout-Human` | `data/`, `meta/`, `objects/` (40 MB); `segmentation/`: the masks for every episode, one zip per episode (430 MB) |
+| **ROBOTIS FFW-SH5** | [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5) | `data/ARCADE-Checkout-FFW-SH5` | LeRobot v3.0 (`data/`, `meta/`) and the raw outputs (`raw/`) |
+| **Dual UR10e + Robotiq 2F-140** | [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e) | `data/ARCADE-Checkout-UR10e` | the same layout |
+| **Unitree G1 + Dex3-1** | [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1) | `data/ARCADE-Checkout-G1` | the same layout |
 
 ```bash
 hf download SpaceVision-AI/ARCADE-Checkout-Human --repo-type dataset --local-dir data/ARCADE-Checkout-Human \
@@ -143,8 +216,8 @@ hf download SpaceVision-AI/ARCADE-Checkout-G1 --repo-type dataset --local-dir da
 arcade-human info data/ARCADE-Checkout-Human
 ```
 
-LeRobot can also load a robot dataset straight from the Hub, without `data/`. LeRobot 0.3.x gets the v2.1 copy of the
-same dataset:
+**Straight from the Hub.** LeRobot can also load a robot dataset straight from the Hub, without `data/`. LeRobot 0.3.x gets
+the v2.1 copy of the same dataset:
 
 ```python
 from lerobot.datasets.lerobot_dataset import LeRobotDataset, LeRobotDatasetMetadata
@@ -153,41 +226,46 @@ a, b = map(int, meta.info["splits"]["train"].split(":"))       # the train split
 ds = LeRobotDataset("SpaceVision-AI/ARCADE-Checkout-G1", episodes=list(range(a, b)))
 ```
 
-Without `episodes=`, LeRobot loads every episode, the rejected ones included.
+> [!IMPORTANT]
+> Without `episodes=`, LeRobot loads every episode, the rejected ones included.
 
 ## What happens in an episode
 
-An episode is one product handled at the counter, from its first grasp until both hands have
+**An episode is one product handled at the counter**, from its first grasp until both hands have
 released it, with some context before and after. The human data labels it per hand:
 
-* `grasp` and `release` events: the instants a hand takes and lets go of the product.
-* Holding interval (`holding`): from the hand's grasp to its release, so during a hand-over
+* **`grasp` and `release` events**: the instants a hand takes and lets go of the product.
+* **Holding interval** (`holding`): from the hand's grasp to its release, so during a hand-over
   both hands hold.
-* Carrying interval (`carrying`), a rule per hand: the frames in which the reconstructed product is tied
-  to that hand (`object/state` 1 = left, 2 = right), from the contact instant fitted near its grasp or
-  hand-over to the one near its release or hand-over. In a hand-over the product passes from the giving
-  hand's interval to the receiving hand's at one frame; in a both-hands hold both hands hold while the
-  product stays tied to one of them.
+* **Carrying interval** (`carrying`), a rule per hand: the frames in which the reconstructed product is tied
+  to that hand (`object/state` 1 = left, 2 = right).
+  * It runs from the contact instant fitted near its grasp or hand-over to the one near its release or hand-over.
+  * In a hand-over the product passes from the giving hand's interval to the receiving hand's at one frame.
+  * In a both-hands hold both hands hold while the product stays tied to one of them.
 
-From the holding intervals each hand is, at every frame, in one of four phases. The episode's first
-grasp is the start of its first holding interval inside `core_window` (the segmented action): in a few
-episodes the lead-in context starts while a hand still holds the product from a neighbouring
-handling, and that hold is not the episode's grasp. The last column applies to the FFW-SH5 data
-only: it is the robot that follows the shopper's hands frame by frame.
+### Four phases per hand
+
+- **From the holding intervals each hand is, at every frame, in one of four phases.**
+- **The episode's first grasp** is the start of its first holding interval inside `core_window` (the segmented action).
+  In a few episodes the lead-in context starts while a hand still holds the product from a neighbouring
+  handling, and that hold is not the episode's grasp.
+- **The last column applies to the FFW-SH5 data only**: it is the robot that follows the shopper's hands frame by frame.
 
 | phase (per hand) | when | what the hand does | FFW-SH5 only |
 |---|---|---|---|
-| 0. before the grasp | until 6 frames before the episode's first grasp | moves toward the product | the robot leaves its home pose; where needed, its wrist path is shifted so the hand clears the product and the counter |
-| 1. just before the grasp | the last 6 frames before the episode's first grasp | arrives at the product | |
-| 2. hold | the hand's holding interval | holds the product, from its grasp to its release. During a hand-over both hands are in this phase | the fingers are on the product surface, thumb opposite the fingers; the product is attached to the robot hand that carries it, and that hand keeps its grasp until the shopper re-grips, when the robot re-grips too |
-| 3. after | after the episode's first grasp, outside the hand's holding interval | does not hold: it waits for a hand-over, has passed the product on, or has put it down | at a release the fingers peel off and the hand lifts away before it retreats; after the last release the robot returns to its home pose |
+| **0. before the grasp** | until 6 frames before the episode's first grasp | moves toward the product | the robot leaves its home pose; where needed, its wrist path is shifted so the hand clears the product and the counter |
+| **1. just before the grasp** | the last 6 frames before the episode's first grasp | arrives at the product | |
+| **2. hold** | the hand's holding interval | holds the product, from its grasp to its release. During a hand-over both hands are in this phase | the fingers are on the product surface, thumb opposite the fingers; the product is attached to the robot hand that carries it, and that hand keeps its grasp until the shopper re-grips, when the robot re-grips too |
+| **3. after** | after the episode's first grasp, outside the hand's holding interval | does not hold: it waits for a hand-over, has passed the product on, or has put it down | at a release the fingers peel off and the hand lifts away before it retreats; after the last release the robot returns to its home pose |
 
-The robot data uses the same phases. The last two values of `observation.environment_state` are
-`left_holding` and `right_holding`: 1 while that robot hand, arm or gripper holds the
-product, and both 1 during a hand-over. The meaning is the same on all three robots. `source_frame`
-gives the session frame of every step, so any step can be traced back to the human data.
+- **The robot data uses the same phases.** The last two values of `observation.environment_state` are
+  `left_holding` and `right_holding`: 1 while that robot hand, arm or gripper holds the
+  product, and both 1 during a hand-over. The meaning is the same on all three robots.
+- **Every step traces back to the human data**: `source_frame` gives the session frame of every step.
 
-Example, the pass in the video above (`J03826_left`, in the samples), from
+### Example
+
+The pass in the video above (`J03826_left`, in the samples), from
 `interaction/<hand>/holding` in the human sample and from `left_holding`, `right_holding` and
 `source_frame` in the FFW-SH5 sample ([code](robots/README.md#load-the-sample-with-lerobot)):
 
@@ -196,48 +274,45 @@ Example, the pass in the video above (`J03826_left`, in the samples), from
 | left (picks up, passes) | 0: 0–37 · 1: 38–43 · 2: 44–113 · 3: 114–167 | 0: 0–61 · 1: 62–68 · 2: 69–198 · 3: 199–419 |
 | right (takes over, puts down) | 0: 0–37 · 1: 38–43 · 3: 44–58 · 2: 59–127 · 3: 128–167 | 0: 0–61 · 1: 62–68 · 3: 69–102 · 2: 103–240 · 3: 241–419 |
 
-Both hands hold during the hand-over: human frames 59–113, robot steps 103–198. Which of the two hands
-the product moves with is the carrying interval (human `interaction/<hand>/carrying`; FFW-SH5 raw
-outputs `obj_carrier`). Whether the product changes hands is a property of the episode,
-not a phase: `task_kind` and the language task record it. The holds are the robot's own: on the UR10e
-arms and the G1 a grasp is planned per hold, and the raw outputs keep each hold as a run of steps
-(`PREFIX_obj.json -> holding`).
+- **Both hands hold during the hand-over**: human frames 59–113, robot steps 103–198.
+- **Which of the two hands the product moves with** is the carrying interval (human `interaction/<hand>/carrying`; FFW-SH5 raw
+  outputs `obj_carrier`).
+- **Whether the product changes hands is a property of the episode**, not a phase: `task_kind` and the language task record it.
+- **The holds are the robot's own**: on the UR10e arms and the G1 a grasp is planned per hold, and the raw outputs keep each hold
+  as a run of steps (`PREFIX_obj.json -> holding`).
 
 ### How the three robots differ
 
 All three robot datasets come from the same human episodes, but the robots do not follow the shopper in the same way:
 
-* FFW-SH5 (20-joint five-finger hands): the hands follow the shopper's hand pose and finger shape
-  frame by frame, with the fingers solved onto the product while holding. The product is attached to
-  the robot hand while carried. The timeline is slowed where the arm cannot follow.
-* Two UR10e (parallel-jaw grippers): nothing follows the shopper frame by frame. A grasp is planned
-  per hold on the product and the arm tracks the product. The motion is re-timed toward joint velocity
-  and acceleration limits, which makes it the slowest of the three.
-* G1 (three-finger hands): the approach follows the shopper's fingertips, and a grasp is planned
-  per hold near the human grasp. The product keeps the human path, lightly smoothed while held. The
-  robot keeps the human timing, slowed around hand-over grabs, with its feet fixed on a 0.35 m step.
+| robot | hands | how it follows the shopper | timing |
+|---|---|---|---|
+| **FFW-SH5** | 20-joint five-finger hands | the hands follow the shopper's hand pose and finger shape frame by frame, with the fingers solved onto the product while holding; the product is attached to the robot hand while carried | the timeline is slowed where the arm cannot follow |
+| **Two UR10e** | parallel-jaw grippers | nothing follows the shopper frame by frame: a grasp is planned per hold on the product and the arm tracks the product | re-timed toward joint velocity and acceleration limits, which makes it the slowest of the three |
+| **G1** | three-finger hands | the approach follows the shopper's fingertips, and a grasp is planned per hold near the human grasp; the product keeps the human path, lightly smoothed while held | the human timing, slowed around hand-over grabs, with its feet fixed on a 0.35 m step |
 
 The full comparison, and what a kinematic retargeting does and does not determine about a grasp: [robots → Hands and grippers](robots/README.md#hands-and-grippers).
 
 ## Every episode is released, with its check
 
-We show our rejects: no episode is removed for failing a check. Every episode segmented from the first
-7.5 minutes of the session is in the human data (the last 1.5 minutes are not released: the cameras lost
-synchronisation there), and the human episodes that pass their check are retargeted to each robot. An automatic check labels each episode
-instead of removing it:
+**We show our rejects: no episode is removed for failing a check.** An automatic check labels each episode
+instead of removing it.
 
-* `check_passed` (true or false) and `check_failed` (the ids of the rules the episode fails)
+- **Human data: every segmented episode is in it**, from the first 7.5 minutes of the session (the last 1.5 minutes
+  are not released: the cameras lost synchronisation there).
+- **Robot data**: the human episodes that pass their check are retargeted to each robot.
+- **Check fields**: `check_passed` (true or false) and `check_failed` (the ids of the rules the episode fails)
   are in the episode metadata of all four datasets.
-* The human data has the quality check: physical plausibility of the product and the hands, and
+- **Human quality check**: physical plausibility of the product and the hands, and
   agreement of the posed product with the camera masks ([human/docs/METHOD.md](human/docs/METHOD.md#quality-check)).
-* Each robot has its own robot-side check of the retargeted motion
+- **Robot-side checks**: each robot has its own robot-side check of the retargeted motion
   ([FFW-SH5](robots/docs/RETARGETING_FFW_SH5.md#robot-side-check) ·
   [UR10e](robots/docs/RETARGETING_UR10E.md#robot-side-check) ·
   [G1](robots/docs/RETARGETING_G1.md#robot-side-check)).
-* The `train`, `val` and `test` splits use only the passing episodes, as contiguous blocks in time; a
-  passing episode that straddles two blocks is listed as `boundary` and belongs to none of them. The
-  failing episodes are listed in the `rejected` split: they are in the files, but in none of the training splits. In the LeRobot
-  datasets the passing episodes come first, then the rejected ones.
+- **Splits**: `train`, `val` and `test` use only the passing episodes, as contiguous blocks in time; a
+  passing episode that straddles two blocks is listed as `boundary` and belongs to none of them.
+- **Rejected split**: the failing episodes are listed in the `rejected` split: they are in the files, but in none of
+  the training splits. In the LeRobot datasets the passing episodes come first, then the rejected ones.
 
 | dataset | episodes released | pass the check | rejected |
 |---|---|---|---|
@@ -246,10 +321,11 @@ instead of removing it:
 | ARCADE-Checkout-UR10e | 110 | 85 (robot-side check) | 25 |
 | ARCADE-Checkout-G1 | 111 | 95 (robot-side check) | 16 |
 
-57 episodes pass the check on all three robots. The UR10e data has 110 episodes because one of the
-111 passing human episodes has no UR10e trajectory (`J06112_left`: for one of its holds the grasp planner found no grasp that either arm can reach). The samples show both cases: the human sample
-includes one episode that fails the quality check (`J06564_right`), and `J00601_right` is rejected
-by all three robot-side checks.
+- **57 episodes pass the check on all three robots.**
+- **The UR10e data has 110 episodes** because one of the 111 passing human episodes has no UR10e trajectory
+  (`J06112_left`: for one of its holds the grasp planner found no grasp that either arm can reach).
+- **The samples show both cases**: the human sample includes one episode that fails the quality check (`J06564_right`),
+  and `J00601_right` is rejected by all three robot-side checks.
 
 ![Episodes failing each rule, per dataset](docs/media/check_summary.png)
 
@@ -260,35 +336,36 @@ Rule definitions: [human](human/docs/METHOD.md#quality-check) · [FFW-SH5](robot
 
 | | human data (`human/`) | robot data (`robots/`) |
 |---|---|---|
-| In the repository now | 4 episodes in the release format (3 pass the quality check, 1 fails it and is kept as an example) with their product masks, and the code | the same 3 episodes per robot in LeRobot v3.0 and v2.1 plus the raw outputs, and the code |
-| Full dataset | release 1.1.0: 114 episodes (111 pass the quality check), 40 MB without the masks; masks for every episode are in the Hugging Face release. On [Hugging Face](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-Human) (gated access) | release 1.1.0, LeRobot v3.0: FFW-SH5 111 episodes (84 pass the robot-side check), 14 MB; dual UR10e + Robotiq 2F-140 110 episodes (85 pass), 13 MB; Unitree G1 + Dex3-1 111 episodes (95 pass), 8 MB. On Hugging Face, gated access: [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5), [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e), [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1) |
-| Format | HDF5 · JSON · OBJ · PNG | LeRobot (parquet), state only |
-| Good for | grasp and hand-over timing, bimanual coordination, product pose tracking, retargeting to robot hands | prototyping and evaluating state-based policies for a mobile bimanual humanoid, a whole-body humanoid with three-finger hands, or two arms with parallel grippers; retargeting research |
-| Not suitable for | measuring accuracy against a reference (there is no motion-capture ground truth; the mask agreement is self-consistency); in-hand rotation of the carried product (its pose is constrained by the hand); conclusions across people or sites (one shopper, one session, 5 products) | running on hardware without physical validation (the trajectories are kinematic: no physics validation is part of this release, and they were not executed on a robot); contact-rich control (no contact forces) |
-| Not included | RGB video is not part of the release. For recordings whose participants consented to sharing, it can be provided on request, after consultation and de-identification. Camera intrinsics and extrinsics are not released. Product mass and friction were not measured. There are no scan events | contact forces; the solvers that produced the trajectories |
+| **In the repository now** | 4 episodes in the release format (3 pass the quality check, 1 fails it and is kept as an example) with their product masks, and the code | the same 3 episodes per robot in LeRobot v3.0 and v2.1 plus the raw outputs, and the code |
+| **Full dataset** | release 1.1.0: 114 episodes (111 pass the quality check), 40 MB without the masks; masks for every episode are in the Hugging Face release.<br>On [Hugging Face](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-Human) (gated access) | release 1.1.0, LeRobot v3.0:<br>• FFW-SH5 111 episodes (84 pass the robot-side check), 14 MB<br>• dual UR10e + Robotiq 2F-140 110 episodes (85 pass), 13 MB<br>• Unitree G1 + Dex3-1 111 episodes (95 pass), 8 MB<br>On Hugging Face, gated access: [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5), [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e), [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1) |
+| **Format** | HDF5 · JSON · OBJ · PNG | LeRobot (parquet), state only |
+| **Good for** | • grasp and hand-over timing<br>• bimanual coordination<br>• product pose tracking<br>• retargeting to robot hands | • prototyping and evaluating state-based policies for a mobile bimanual humanoid, a whole-body humanoid with three-finger hands, or two arms with parallel grippers<br>• retargeting research |
+| **Not suitable for** | • measuring accuracy against a reference (there is no motion-capture ground truth; the mask agreement is self-consistency)<br>• in-hand rotation of the carried product (its pose is constrained by the hand)<br>• conclusions across people or sites from this sample alone (one shopper, one session, 5 products; the licensed dataset has 10+ people) | • running on hardware without physical validation (the trajectories are kinematic: no physics validation is part of this release, and they were not executed on a robot)<br>• contact-rich control (no contact forces) |
+| **Not included** | • RGB video and the camera calibration (intrinsics, extrinsics) are not released. Both are part of the research license (RGB de-identified, only for recordings whose participants consented to sharing)<br>• Product mass and friction were not measured<br>• There are no scan events | • contact forces<br>• the solvers that produced the trajectories |
 
-## At a glance
+## Key figures
 
 | | figure | what it means |
 |---|---|---|
-| Human: demonstrations | 114 episodes of one product each, 7.5 min of unique session time; 111 pass the quality check, 5.0 to 13.2 s each | one person handling 5 products: enough to prototype and compare methods, too small to train a general policy on its own |
-| Human: behaviours | of the 111 passing episodes: 55 hand-to-hand passes, 12 both-hands holds, 43 one-hand, 1 picked up twice | half of the episodes contain a pass from one hand to the other |
-| Human: labels | 424 grasp/release events; per-hand holding and carrying intervals; segmentation masks in 3 camera views | event times and holding intervals agree within one frame (410 of 412 in the passing episodes), so either can be used for timing |
-| Human: 3D quality | product pose vs. camera masks, passing episodes: IoU median 0.90 while held and 0.80 while resting; 97.7 % of frames with masks reach IoU ≥ 0.5 | the posed product mesh lines up with the masks it was fitted to. This is self-consistency, not accuracy against an independent reference; `object/mask_iou` marks the frames where it fails |
-| Robot: FFW-SH5 | ROBOTIS AI Worker FFW-SH5 (2 × 7-DoF arms, 2 × 20-joint hands, head, lift, swerve base): 111 episodes released, 84 pass the robot-side check; 26,303 steps at 20 fps (19,411 in the passing episodes); 12 language tasks | the hands follow the shopper's hands and the fingers are solved onto the product while holding. Where the arm cannot keep up the robot is slowed down |
-| Robot: two UR10e | two Universal Robots UR10e arms with Robotiq 2F-140 grippers on fixed bases: 110 episodes released, 85 pass the robot-side check; in 65 of the 110 episodes both arms handle the product, in 45 one arm does everything; 96,420 steps at 20 fps (72,425 in the passing episodes); 11 language tasks | planned around grasps and re-timed toward joint velocity and acceleration limits: the slowest of the three |
-| Robot: G1 | Unitree G1 humanoid (29 body joints, free-floating pelvis) with Dex3-1 three-finger hands, standing on a 0.35 m step in front of the counter: 111 episodes released, 95 pass the robot-side check; 14,107 steps at 20 fps (12,310 in the passing episodes); 12 language tasks | whole-body, feet in place; human timing, slowed around hand-over grabs. The G1 is about 1.3 m tall: without the step the counter top is at its waist |
+| **Human: demonstrations** | 114 episodes of one product each, 7.5 min of unique session time<br>111 pass the quality check, 5.0 to 13.2 s each | one person handling 5 products: enough to prototype and compare methods, too small to train a general policy on its own |
+| **Human: behaviours** | of the 111 passing episodes: 55 hand-to-hand passes, 12 both-hands holds, 43 one-hand, 1 picked up twice | half of the episodes contain a pass from one hand to the other |
+| **Human: labels** | 424 grasp/release events<br>per-hand holding and carrying intervals<br>segmentation masks in 3 camera views | event times and holding intervals agree within one frame (410 of 412 in the passing episodes), so either can be used for timing |
+| **Human: 3D quality** | product pose vs. camera masks, passing episodes:<br>IoU median 0.90 while held and 0.80 while resting<br>97.7 % of frames with masks reach IoU ≥ 0.5 | the posed product mesh lines up with the masks it was fitted to. This is self-consistency, not accuracy against an independent reference; `object/mask_iou` marks the frames where it fails |
+| **Robot: FFW-SH5** | ROBOTIS AI Worker FFW-SH5 (2 × 7-DoF arms, 2 × 20-joint hands, head, lift, swerve base)<br>**111** episodes released, **84** pass the robot-side check<br>26,303 steps at 20 fps (19,411 in the passing episodes)<br>12 language tasks | the hands follow the shopper's hands and the fingers are solved onto the product while holding. Where the arm cannot keep up the robot is slowed down |
+| **Robot: two UR10e** | two Universal Robots UR10e arms with Robotiq 2F-140 grippers on fixed bases<br>**110** episodes released, **85** pass the robot-side check<br>in 65 of the 110 episodes both arms handle the product, in 45 one arm does everything<br>96,420 steps at 20 fps (72,425 in the passing episodes)<br>11 language tasks | planned around grasps and re-timed toward joint velocity and acceleration limits: the slowest of the three |
+| **Robot: G1** | Unitree G1 humanoid (29 body joints, free-floating pelvis) with Dex3-1 three-finger hands, standing on a 0.35 m step in front of the counter<br>**111** episodes released, **95** pass the robot-side check<br>14,107 steps at 20 fps (12,310 in the passing episodes)<br>12 language tasks | whole-body, feet in place; human timing, slowed around hand-over grabs. The G1 is about 1.3 m tall: without the step the counter top is at its waist |
 
 ![Six episodes, five products](human/docs/media/episodes_grid.webp)
 
 ## How the data is made
 
-Checkout behaviour in, robot datasets out. The motion data in this repository comes from one automatic
-pipeline: fixed cameras record a person, the pipeline reconstructs hands, body and products in 3D, labels every
-grasp and release, retargets the motion to each robot, and checks every episode on the way. No wearables, no
-teleoperation, no manual keyframing. What is set by hand is the scene: the product meshes (prepared once per
-product), where each robot stands and the height of the counter. The pipeline is designed to be set up at another site,
-with other products or for another robot ([work with us](#work-with-us)).
+**Checkout behaviour in, robot datasets out.** The motion data in this repository comes from one automatic
+pipeline:
+
+1. **Record**: fixed cameras record a person.
+2. **Reconstruct**: the pipeline reconstructs hands, body and products in 3D, and labels every grasp and release.
+3. **Retarget**: it retargets the motion to each robot.
+4. **Check**: it checks every episode on the way.
 
 ```mermaid
 flowchart LR
@@ -297,31 +374,37 @@ flowchart LR
   C --> D["LeRobot dataset<br/>state · action · task"]
 ```
 
-Human motion and product poses are reconstructed automatically from calibrated multi-view
-video. That one human reconstruction, the ARCADE-Checkout-Human release, feeds all three robots:
-the same episodes, the same hand and product poses, the same holding labels and the same counter.
-Each robot's raw outputs record the human release they were built from (`PREFIX_ik.json -> release`).
-The robot data is derived from it kinematically: no teleoperation and no learned model. The solvers
-that produced it are not part of this repository, which reads, checks, exports and renders the
-released data. Details: [human/docs/METHOD.md](human/docs/METHOD.md) ·
+- **No wearables, no teleoperation, no manual keyframing.**
+- **What is set by hand is the scene**: the product meshes (prepared once per product), where each robot stands and
+  the height of the counter.
+- **Designed to be set up at another site**, with other products or for another robot ([work with us](#work-with-us)).
+- **Human motion and product poses are reconstructed automatically** from calibrated multi-view video.
+- **One human reconstruction feeds all three robots**: the ARCADE-Checkout-Human release. The same episodes, the same
+  hand and product poses, the same holding labels and the same counter. Each robot's raw outputs record the human
+  release they were built from (`PREFIX_ik.json -> release`).
+- **The robot data is derived from it kinematically**: no teleoperation and no learned model.
+- **The solvers that produced it are not part of this repository**, which reads, checks, exports and renders the
+  released data.
+
+**Details:** [human/docs/METHOD.md](human/docs/METHOD.md) ·
 [robots/docs/RETARGETING_FFW_SH5.md](robots/docs/RETARGETING_FFW_SH5.md) (FFW-SH5) ·
 [robots/docs/RETARGETING_UR10E.md](robots/docs/RETARGETING_UR10E.md) (UR10e) ·
 [robots/docs/RETARGETING_G1.md](robots/docs/RETARGETING_G1.md) (G1).
 
 ## Citation and license
 
-* Copyright 2026 SpaceVision AI. Cite via [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository"); when you
+* **Copyright 2026 SpaceVision AI.** Cite via [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository"); when you
   share or adapt the data, attribute it as "ARCADE-Checkout, SpaceVision AI, CC BY-NC 4.0" with a link to this repository.
-* Code (the `arcade-human` and `arcade-retarget` packages, scripts and tests): [Apache-2.0](LICENSE).
-* Data (the samples in this repository, the product meshes, the figures and videos, and the full datasets):
+* **Code** (the `arcade-human` and `arcade-retarget` packages, scripts and tests): [Apache-2.0](LICENSE).
+* **Data** (the samples in this repository, the product meshes, the figures and videos, and the full datasets):
   [CC BY-NC 4.0](LICENSE-DATA) (Creative Commons Attribution-NonCommercial 4.0). You may use, share and adapt
   the data for non-commercial purposes, with attribution. For commercial use, or if you are not sure your use is
   non-commercial, [write to us](#work-with-us).
-* The full datasets on Hugging Face ([SpaceVision AI on Hugging Face](https://huggingface.co/SpaceVision-AI)) are under the same license.
-* The license covers our measurements and annotations. The product mesh textures are de-identified:
-  brand names, logos, codes and readable text are replaced by colour fields and unreadable glyphs, so
-  the textures do not match the real packaging. Geometry, UVs and dimensions are unchanged.
-* The robot meshes in the robot images and videos stay under their makers' licenses
+* **Full datasets** on Hugging Face ([SpaceVision AI on Hugging Face](https://huggingface.co/SpaceVision-AI)): under the same license.
+* **What the license covers**: our measurements and annotations.
+* **The product mesh textures are de-identified**: brand names, logos, codes and readable text are replaced by colour fields and
+  unreadable glyphs, so the textures do not match the real packaging. Geometry, UVs and dimensions are unchanged.
+* **Robot meshes** in the robot images and videos stay under their makers' licenses
   ([THIRD_PARTY_LICENSES.md](robots/THIRD_PARTY_LICENSES.md#robot-images-and-videos)).
 
 ## Acknowledgements
@@ -339,18 +422,18 @@ ARCADE-Checkout shows what our data pipeline produces. If you need more than thi
 
 | you want to … | what we offer |
 |---|---|
-| use the datasets commercially | this repository and the Hugging Face release are for non-commercial use; a commercial edition is available separately. Contact us |
-| get data for your own site, products or tasks | we record with fixed cameras, with nothing for people to wear, and deliver the same kind of data you see here: 3D hands, body and product 6-DoF with frame-level grasp, release and hand-over labels, every episode with its check |
-| see the demonstrations on your robot | the same recordings retargeted to your arm, gripper, dexterous hand or humanoid, in LeRobot format, every episode with its check. This repository shows it for three robots with very different hands |
-| build something together | research and development partnerships on human-to-robot data: capture, reconstruction, retargeting and evaluation |
+| **license the full dataset** | this repository and the Hugging Face release are a free sample for non-commercial use; the [licensed dataset](#from-free-sample-to-licensed-dataset) has 30+ products, 10+ people and 4,600+ episodes, keeps growing, starts from $2,000, and comes in the volume and format you agree with us; custom datasets are quoted separately |
+| **get data for your own site, products or tasks** | we record with fixed cameras, with nothing for people to wear, and deliver the same kind of data you see here: 3D hands, body and product 6-DoF with frame-level grasp, release and hand-over labels, every episode with its check |
+| **see the demonstrations on your robot** | the same recordings retargeted to your arm, gripper, dexterous hand or humanoid, in LeRobot format, every episode with its check. This repository shows it for three robots with very different hands |
+| **build something together** | research and development partnerships on human-to-robot data: capture, reconstruction, retargeting and evaluation |
 
-Write to [contact@space-vision.ai](mailto:contact@space-vision.ai).
+**Write to [contact@space-vision.ai](mailto:contact@space-vision.ai).**
 
 ## Contact
 
-* Commercial use, custom datasets, partnerships: [contact@space-vision.ai](mailto:contact@space-vision.ai)
-* Non-commercial use: request access on [Hugging Face](https://huggingface.co/SpaceVision-AI)
-* Questions about the data or the code: open an [issue](https://github.com/SpaceVision-AI/ARCADE-Checkout/issues)
+* **Licensing the full dataset, custom datasets, partnerships**: [contact@space-vision.ai](mailto:contact@space-vision.ai?subject=ARCADE-Checkout%20license)
+* **Non-commercial use**: request access on [Hugging Face](https://huggingface.co/SpaceVision-AI)
+* **Questions about the data or the code**: open an [issue](https://github.com/SpaceVision-AI/ARCADE-Checkout/issues)
 
 <sub>ARCADE stands for Activity Recognition in Commercial Areas with Detailed Events.</sub>
 

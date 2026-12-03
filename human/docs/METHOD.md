@@ -15,12 +15,12 @@ and visualises the released data.
   * one front camera (`front`), used for pose reconstruction only.
 * **Frame rate:** about 19.94 fps, software-synchronised.
 * **Calibration:** ChArUco board, camera intrinsics plus multi-view extrinsics. The camera
-  intrinsics and extrinsics are not released.
+  intrinsics and extrinsics are not released; they are available under a license agreement.
 * **Session:** `capture_20260818_01`, about 9 minutes of continuous recording, one shopper.
   The 114 released episodes cover the first 7.5 minutes; the last 1.5 minutes are not segmented, because
   the cameras lost synchronisation there.
 * **RGB video** is not part of the release. For recordings whose participants consented to
-  sharing, it can be provided on request, after consultation and de-identification.
+  sharing, it is available under a license agreement, after de-identification.
 
 ## 2D labels (per camera, whole session)
 
