@@ -92,10 +92,10 @@ def test_tasks_follow_the_events():
 
 
 def test_every_episode_is_released_with_its_check():
-    """The sample holds two episodes that pass the robot-side check and rejected ones, labelled with the rules they fail."""
+    """The sample holds an episode that passes the robot-side check and rejected ones, labelled with the rules they fail."""
     obm = json.load(open(RT + "_obj.json"))["episodes"]
     eps = [json.loads(line) for line in open(os.path.join(LR21, "meta", "episodes.jsonl"))]
-    assert [e["source_episode_id"] for e in eps] == ["J02562_right", "J03826_left", "J00601_right"]
+    assert [e["source_episode_id"] for e in eps] == ["J02562_right", "J00601_right", "J03826_left"]
     for e in eps:
         c = obm[e["source_episode_id"]]["check"]
         assert e["check_passed"] == c["passed"] == (not c["failed"]) and e["check_failed"] == c["failed"]

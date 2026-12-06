@@ -2,10 +2,22 @@
 
 ## 1.1.1
 
-Processed 2026-12-03. Only ARCADE-Checkout-FFW-SH5 changes; it is retargeted again from the same
-ARCADE-Checkout-Human 1.1.0 release. ARCADE-Checkout-UR10e and ARCADE-Checkout-G1 stay at 1.1.0. The data
-format, the robot-side check rules and the sample episodes are unchanged.
+Processed 2026-12-05. Only ARCADE-Checkout-FFW-SH5 changes; it is retargeted again from the same
+ARCADE-Checkout-Human 1.1.0 release. ARCADE-Checkout-UR10e and ARCADE-Checkout-G1 stay at 1.1.0. The LeRobot
+data format and the sample episodes are unchanged; the robot-side check has four new rules.
 
+* **Within the robot's hardware limits.** The motion is a kinematic reference that keeps the arm joint
+  speeds within the actuators' no-load speeds, the arm joint torques (gravity plus the inertial torque of
+  the motion) within their peak torques, the mobile base's speed, acceleration and jerk within the
+  swerve-drive controller's limits, and the steering rate within its actuator's speed. Where the shopper
+  moves faster than that, the timeline is slowed. The base follows a smoothed path and departs from it only
+  where an arm cannot otherwise reach.
+* **Four new check rules.** `arm_speed`, `base_acceleration` and `steering_rate` check the released motion
+  against these limits; `joint_torque` labels an episode in which the re-timing could not meet them within
+  its slow-down budget: 6 episodes, among them the sample episode `J03826_left`, so the FFW-SH5 sample now
+  has one passing episode (`J02562_right`) and its LeRobot order is `J02562_right`, `J00601_right`,
+  `J03826_left` ([rules](docs/RETARGETING_FFW_SH5.md#robot-side-check)). The FFW-SH5 video at the top of the
+  READMEs now shows `J04034_left`, a passing hand-over from the full releases.
 * **Fingers against each other while holding.** The grasp solution for each hold is checked against every
   pair of finger links, including links that come into contact only after the fingers close; before, only the
   pairs close at the start were checked.
@@ -13,16 +25,21 @@ format, the robot-side check rules and the sample episodes are unchanged.
   above the surface the product rests on is preferred at the pick as well as at the release.
 * **Releases that follow the shopper's last sideways push.** When the shopper slides the product into place
   before letting go, the product follows that path as the fingers open, instead of dropping straight down.
+* **Still kinematic.** No contact forces, and not executed on a robot. Physical validation is a separate
+  stage, in a physics simulation with a learned controller; the episodes that pass it will be published in
+  a later release.
+* The sample, the release summary and the check figure are rebuilt.
 
 | ARCADE-Checkout-FFW-SH5 | 1.1.0 | 1.1.1 |
 |---|---|---|
 | episodes released | 111 | 111 |
-| pass the robot-side check | 84 | 88 |
-| `product_path` / `finger_self_collision` fails | 9 / 5 | 6 / 1 |
-| steps (passing) | 26,303 (19,411) | 26,321 (20,130) |
-| splits train / val / test / boundary | 66 / 10 / 8 / 0 | 67 / 10 / 9 / 2 |
+| pass the robot-side check | 84 | 91 |
+| failed rules | `product_path` 9, `hand_overlap` 7, `finger_self_collision` 5, `idle_hand` 5, `arm_branch` 2, `touch_after_release` 2, `finger_speed` 1, `grasp_contact` 1 | `joint_torque` 6, `product_path` 5, `hand_overlap` 5, `idle_hand` 2, `touch_after_release` 2, `grasp_contact` 1, `product_in_hand` 1, `arm_branch` 1 |
+| steps (passing) | 26,303 (19,411) | 30,283 (24,275) |
+| steps per episode, min / median / max | 142 / 227 / 420 | 157 / 271 / 412 |
+| splits train / val / test / boundary | 66 / 10 / 8 / 0 | 68 / 11 / 9 / 3 |
 
-59 episodes now pass the check on all three robots (57 in 1.1.0). The 1.1.0 data stays available as the
+62 episodes now pass the check on all three robots (57 in 1.1.0). The 1.1.0 data stays available as the
 `v1.1.0` revision of the Hugging Face dataset.
 
 ## 1.1.0
