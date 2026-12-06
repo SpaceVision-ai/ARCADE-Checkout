@@ -1,12 +1,12 @@
 {
  "train": [
-  0
+  0,
+  1
  ],
  "val": [],
  "test": [],
  "boundary": [],
  "rejected": [
-  1,
   2
  ],
  "note": "time blocks of arcade_human.splits.time_split: no session frame is shared between train, val and test; boundary episodes belong to none of them; rejected = episodes that fail the robot-side check (meta/episodes: check_failed)"

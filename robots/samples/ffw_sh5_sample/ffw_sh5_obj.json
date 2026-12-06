@@ -128,24 +128,24 @@
     {
      "hand": "left",
      "start": 125,
-     "end": 248
+     "end": 266
     },
     {
      "hand": "right",
-     "start": 144,
-     "end": 286
+     "start": 145,
+     "end": 304
     }
    ],
    "carrying": [
     {
      "hand": "left",
      "start": 125,
-     "end": 238
+     "end": 256
     },
     {
      "hand": "right",
-     "start": 145,
-     "end": 286
+     "start": 146,
+     "end": 304
     }
    ],
    "counter": {
@@ -160,17 +160,15 @@
     "yaw": 0.0
    },
    "track": {
-    "hold_dev_p50_mm": 0.0,
-    "hold_dev_p90_mm": 7.8,
-    "hold_dev_max_mm": 27.5,
-    "hold_rot_max_deg": 2.2,
+    "hold_dev_p50_mm": 0.1,
+    "hold_dev_p90_mm": 5.4,
+    "hold_dev_max_mm": 29.0,
+    "hold_rot_max_deg": 2.1,
     "place_dev_mm": 0.0
    },
    "check": {
-    "passed": false,
-    "failed": [
-     "joint_torque"
-    ]
+    "passed": true,
+    "failed": []
    }
   }
  }

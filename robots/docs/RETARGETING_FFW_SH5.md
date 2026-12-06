@@ -79,8 +79,10 @@ From the robot description ([`retarget/robotis_ffw_sh5`](../retarget/robotis_ffw
    motion) within the actuators' peak torques, the mobile base's speed, acceleration and jerk within
    the swerve-drive controller's limits, and each swerve module's steering rate within its
    actuator's speed. Where the shopper moves faster than that, the timeline is slowed and solved
-   again, within a slow-down budget per episode; an episode whose limits cannot be met within it is
-   kept and fails the rule `joint_torque`. This produces the `tmap` time map.
+   again, within a slow-down budget per episode; what still exceeds a limit after that is slowed
+   further on the final motion without solving it again, so the path stays the same and only the
+   time grows. An episode whose limits cannot be met is kept and fails the rule `joint_torque`.
+   This produces the `tmap` time map.
 10. **Home transitions.** Between home and the edge of the window the arms move in a smooth
     joint-space transition that stays clear of the counter, the product and the other hand. The
     base follows slowly and returns to its start pose after the window.
@@ -127,9 +129,9 @@ Result on the 111 released episodes:
 | | episodes |
 |---|---|
 | released | 111 |
-| pass the check | 91 |
-| fail the check (the `rejected` split) | 20 |
-| fail `joint_torque` | 6 |
+| pass the check | 96 |
+| fail the check (the `rejected` split) | 15 |
+| fail `joint_torque` | 0 |
 | fail `product_path` | 5 |
 | fail `hand_overlap` | 5 |
 | fail `idle_hand` | 2 |
@@ -139,14 +141,14 @@ Result on the 111 released episodes:
 | fail `arm_branch` | 1 |
 
 No episode fails the other rules. An episode can fail several rules, so the rule counts add up to
-more than 20. The time splits of the passing episodes are train 68, val 11 and test 9; 3 fall on a
+more than 15. The time splits of the passing episodes are train 72, val 11 and test 10; 3 fall on a
 block boundary and are in no split.
 
 ## Figures
 
-| | released (111 episodes) | passing (91 episodes) |
+| | released (111 episodes) | passing (96 episodes) |
 |---|---|---|
-| output steps at 20 fps | 30,283 | 24,275 |
+| output steps at 20 fps | 30,362 | 25,871 |
 | language tasks | 12 | 12 |
 
 * **Steps per episode:** 157 / 271 / 412 (min / median / max).

@@ -167,8 +167,8 @@ AI Worker and HX5-D20 documentation.
 ### Episodes
 
 Episode order: the episodes that pass the robot-side check come first, in time order, then the
-rejected ones. The sample therefore holds `J02562_right`, `J00601_right`, `J03826_left` as episodes
-0, 1, 2 (UR10e: the same order; G1: `J03826_left`, `J00601_right`, `J02562_right`).
+rejected ones. The sample therefore holds `J02562_right`, `J03826_left`, `J00601_right` as episodes
+0, 1, 2 (UR10e: `J02562_right`, `J00601_right`, `J03826_left`; G1: `J03826_left`, `J00601_right`, `J02562_right`).
 
 `meta/episodes.jsonl` (v2.1) and the episodes table `meta/episodes/chunk-000/file-000.parquet`
 (v3.0) hold, per episode:
@@ -208,7 +208,7 @@ leak. With `--release`:
   `rejected`. Boundary episodes pass the check but straddle two time blocks, so they belong to
   none of `train`, `val` and `test`.
 
-Full FFW-SH5 dataset: train 68, val 11, test 9, boundary 3 and rejected 20 episodes (`rejected` is
+Full FFW-SH5 dataset: train 72, val 11, test 10, boundary 3 and rejected 15 episodes (`rejected` is
 `91:111`). To train on passing episodes only, select the `train` range, or filter the episodes
 metadata on `check_passed`.
 
