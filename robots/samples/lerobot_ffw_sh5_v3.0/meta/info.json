@@ -216,7 +216,7 @@
         }
     },
     "total_episodes": 3,
-    "total_frames": 954,
+    "total_frames": 1044,
     "total_tasks": 2,
     "chunks_size": 1000,
     "data_files_size_in_mb": 100,

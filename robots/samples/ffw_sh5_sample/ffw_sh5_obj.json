@@ -24,15 +24,15 @@
    "holding": [
     {
      "hand": "right",
-     "start": 64,
-     "end": 238
+     "start": 83,
+     "end": 263
     }
    ],
    "carrying": [
     {
      "hand": "right",
-     "start": 66,
-     "end": 220
+     "start": 85,
+     "end": 245
     }
    ],
    "counter": {
@@ -47,16 +47,15 @@
     "yaw": 0.0
    },
    "track": {
-    "hold_dev_p50_mm": 0.2,
-    "hold_dev_p90_mm": 149.6,
-    "hold_dev_max_mm": 191.8,
-    "hold_rot_max_deg": 15.2,
-    "place_dev_mm": 136.5
+    "hold_dev_p50_mm": 1.4,
+    "hold_dev_p90_mm": 153.2,
+    "hold_dev_max_mm": 180.6,
+    "hold_rot_max_deg": 16.8,
+    "place_dev_mm": 111.3
    },
    "check": {
     "passed": false,
     "failed": [
-     "idle_hand",
      "product_path"
     ]
    }
@@ -78,15 +77,15 @@
    "holding": [
     {
      "hand": "right",
-     "start": 61,
-     "end": 164
+     "start": 87,
+     "end": 176
     }
    ],
    "carrying": [
     {
      "hand": "right",
-     "start": 67,
-     "end": 165
+     "start": 93,
+     "end": 177
     }
    ],
    "counter": {
@@ -102,10 +101,10 @@
    },
    "track": {
     "hold_dev_p50_mm": 0.0,
-    "hold_dev_p90_mm": 2.4,
-    "hold_dev_max_mm": 9.6,
-    "hold_rot_max_deg": 3.4,
-    "place_dev_mm": 0.1
+    "hold_dev_p90_mm": 6.2,
+    "hold_dev_max_mm": 20.3,
+    "hold_rot_max_deg": 7.3,
+    "place_dev_mm": 3.1
    },
    "check": {
     "passed": true,
@@ -128,25 +127,25 @@
    "holding": [
     {
      "hand": "left",
-     "start": 69,
-     "end": 199
+     "start": 125,
+     "end": 266
     },
     {
      "hand": "right",
-     "start": 103,
-     "end": 241
+     "start": 145,
+     "end": 304
     }
    ],
    "carrying": [
     {
      "hand": "left",
-     "start": 70,
-     "end": 195
+     "start": 125,
+     "end": 256
     },
     {
      "hand": "right",
-     "start": 105,
-     "end": 243
+     "start": 146,
+     "end": 304
     }
    ],
    "counter": {
@@ -161,11 +160,11 @@
     "yaw": 0.0
    },
    "track": {
-    "hold_dev_p50_mm": 0.0,
-    "hold_dev_p90_mm": 3.2,
-    "hold_dev_max_mm": 16.9,
-    "hold_rot_max_deg": 3.2,
-    "place_dev_mm": 1.7
+    "hold_dev_p50_mm": 0.1,
+    "hold_dev_p90_mm": 5.4,
+    "hold_dev_max_mm": 29.0,
+    "hold_rot_max_deg": 2.1,
+    "place_dev_mm": 0.0
    },
    "check": {
     "passed": true,

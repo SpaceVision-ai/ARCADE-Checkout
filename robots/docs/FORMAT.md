@@ -168,8 +168,7 @@ AI Worker and HX5-D20 documentation.
 
 Episode order: the episodes that pass the robot-side check come first, in time order, then the
 rejected ones. The sample therefore holds `J02562_right`, `J03826_left`, `J00601_right` as episodes
-0, 1, 2 (UR10e: `J02562_right`, `J00601_right`, `J03826_left`; G1: `J03826_left`, `J00601_right`,
-`J02562_right`).
+0, 1, 2 (UR10e: `J02562_right`, `J00601_right`, `J03826_left`; G1: `J03826_left`, `J00601_right`, `J02562_right`).
 
 `meta/episodes.jsonl` (v2.1) and the episodes table `meta/episodes/chunk-000/file-000.parquet`
 (v3.0) hold, per episode:
@@ -204,13 +203,13 @@ leak. With `--release`:
 * `meta/info.json -> splits` holds episode ranges: `train`, `val` and `test` are the time blocks of
   `arcade_human.splits.time_split`, restricted to the episodes that pass the robot-side check, and
   `rejected` is the range of the episodes that fail it. In the sample:
-  `{"train": "0:2", "rejected": "2:3"}`.
+  `{"train": "0:1", "rejected": "1:3"}`.
 * `meta/splits.json` lists the episode indices of `train`, `val`, `test`, `boundary` and
   `rejected`. Boundary episodes pass the check but straddle two time blocks, so they belong to
   none of `train`, `val` and `test`.
 
-Full FFW-SH5 dataset: train 66, val 10, test 8, boundary 0 and rejected 27 episodes (`rejected` is
-`84:111`). To train on passing episodes only, select the `train` range, or filter the episodes
+Full FFW-SH5 dataset: train 72, val 11, test 10, boundary 3 and rejected 15 episodes (`rejected` is
+`91:111`). To train on passing episodes only, select the `train` range, or filter the episodes
 metadata on `check_passed`.
 
 Without `--release` there is no time split: `splits` is `{"train": "0:N"}` over every episode,
