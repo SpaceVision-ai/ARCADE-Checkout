@@ -4,9 +4,13 @@ on:
     paths: ["human/**", ".github/workflows/human.yml"]
   pull_request:
     paths: ["human/**", ".github/workflows/human.yml"]
+# 같은 ref 에 연이어 push 하면 낡은 실행을 취소한다 — outrunner 슬롯은 저장소들이 나눠 쓴다.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, outrunner]  # Mac Studio 의 Linux arm64 일회용 컨테이너 (gha-outrunner)
     defaults:
       run:
         working-directory: human
@@ -18,6 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip   # key includes runner arch
+          cache-dependency-path: human/pyproject.toml
       - run: pip install -e ".[dev]"
       - run: python -m arcade_human validate samples/arcade_human_sample
       - run: pytest -q

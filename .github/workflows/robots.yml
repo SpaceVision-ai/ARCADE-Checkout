@@ -6,9 +6,13 @@ on:
     paths: ["robots/**", "human/**", "README.md", ".github/workflows/robots.yml"]
   pull_request:
     paths: ["robots/**", "human/**", "README.md", ".github/workflows/robots.yml"]
+# 같은 ref 에 연이어 push 하면 낡은 실행을 취소한다 — outrunner 슬롯은 저장소들이 나눠 쓴다.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, outrunner]  # Mac Studio 의 Linux arm64 일회용 컨테이너 (gha-outrunner)
     defaults:
       run:
         working-directory: robots
@@ -20,6 +24,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip   # key includes runner arch
+          cache-dependency-path: |
+            human/pyproject.toml
+            robots/pyproject.toml
       - run: pip install -e ../human -e ".[dev,render]"
       - run: pip install -e ".[robot]" && bash retarget/universal_robots_ur10e_robotiq_2f140/fetch_robot.sh   # UR10e + 2F-140 URDF for the FK test
         if: matrix.python-version != '3.10'
@@ -31,7 +39,7 @@ jobs:
       - run: pytest -q
   lerobot:
     # the samples load with current lerobot (codebase v3.0) and with lerobot 0.3.x (codebase v2.1)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, outrunner]  # Mac Studio 의 Linux arm64 일회용 컨테이너 (gha-outrunner)
     defaults:
       run:
         working-directory: robots
@@ -49,6 +57,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+          cache: pip   # key includes runner arch
+          cache-dependency-path: .github/workflows/robots.yml
       - run: pip install "${{ matrix.lerobot }}" --extra-index-url https://download.pytorch.org/whl/cpu
       - run: |
           python - <<'PY'

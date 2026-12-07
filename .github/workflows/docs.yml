@@ -4,9 +4,13 @@ on:
     paths: ["**.md", "docs/**", ".github/workflows/docs.yml"]
   pull_request:
     paths: ["**.md", "docs/**", ".github/workflows/docs.yml"]
+# 같은 ref 에 연이어 push 하면 낡은 실행을 취소한다 — outrunner 슬롯은 저장소들이 나눠 쓴다.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   figures:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, outrunner]  # Mac Studio 의 Linux arm64 일회용 컨테이너 (gha-outrunner)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
