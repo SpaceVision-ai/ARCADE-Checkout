@@ -92,17 +92,17 @@ def test_tasks_follow_the_events():
 
 
 def test_every_episode_is_released_with_its_check():
-    """The sample holds episodes that pass the robot-side check and a rejected one, labelled with the rules it fails."""
+    """Every sample episode is released with its robot-side check (here all three pass); a rejected one would come last, labelled with the rules it fails."""
     obm = json.load(open(RT + "_obj.json"))["episodes"]
     eps = [json.loads(line) for line in open(os.path.join(LR21, "meta", "episodes.jsonl"))]
-    assert [e["source_episode_id"] for e in eps] == ["J02562_right", "J03826_left", "J00601_right"]
+    assert [e["source_episode_id"] for e in eps] == ["J00601_right", "J02562_right", "J03826_left"]
     for e in eps:
         c = obm[e["source_episode_id"]]["check"]
         assert e["check_passed"] == c["passed"] == (not c["failed"]) and e["check_failed"] == c["failed"]
     info = json.load(open(os.path.join(LR21, "meta", "info.json")))
     n_ok = sum(e["check_passed"] for e in eps)
     assert [e["check_passed"] for e in eps] == [True] * n_ok + [False] * (len(eps) - n_ok)      # checked episodes first
-    assert info["splits"]["rejected"] == f"{n_ok}:{len(eps)}"
+    assert info["splits"].get("rejected", f"{len(eps)}:{len(eps)}") == f"{n_ok}:{len(eps)}"   # no `rejected` split when every episode passes
     assert info["features"]["observation.environment_state"]["names"][7:] == ["left_holding", "right_holding"]
 
 

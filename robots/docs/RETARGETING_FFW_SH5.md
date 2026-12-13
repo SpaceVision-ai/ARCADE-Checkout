@@ -41,7 +41,9 @@ From the robot description ([`retarget/robotis_ffw_sh5`](../retarget/robotis_ffw
 3. **Grasp.** For every hold, the fingers are solved onto the product surface, with the thumb
    opposite the fingers, starting from the human finger pose, instead of only following the human
    fingertips. A hold for which no grasp is found in which thumb and fingers reach the product
-   surface without going into it fails the rule `grasp_contact`.
+   surface without going into it fails the rule `grasp_contact`. Just before the grasp, the fingers
+   that would touch the product early open only as far as needed to stay 6 mm off its surface, and
+   close onto the grasp after it.
 4. **Carry.** The robot hand follows the human product path: the retargeting does not change the
    product's target pose to suit the robot. In the released data the product is attached to the robot
    hand, so where the arm cannot follow exactly it deviates from the human path (rule `product_path`). The hand keeps its grasp
@@ -61,7 +63,10 @@ From the robot description ([`retarget/robotis_ffw_sh5`](../retarget/robotis_ffw
 6. **Clearance.** Before the first grasp and after the last release only the wrist path is
    shifted, with the hand shape unchanged, so the hand mesh clears the product and the counter.
    The shift fades out just before the grasp; from the first grasp to the last release only a lift
-   over the counter edge remains, where needed.
+   over the counter edge remains, where needed. A hand that would still go below the counter top or
+   below the top of a surface the product rests on is lifted straight up, with its orientation and
+   horizontal position unchanged and the lift faded in and out over a few steps, so a held product
+   is not pushed sideways off its path.
    It is stored as `<hand>__avoid`. These are the
    [phases](../../README.md#what-happens-in-an-episode) 0, 1 and 3 of each hand.
 7. **Idle hand.** A hand that is not holding and is not about to grasp moves toward a rest
@@ -71,9 +76,14 @@ From the robot description ([`retarget/robotis_ffw_sh5`](../retarget/robotis_ffw
    stays fixed. The hands follow their targets while the elbows follow the shopper's, within the
    joint position and velocity limits, and the arms keep clear of the torso, the counter edge and
    each other. The elbows stay bent by at least 25° (`arm_*_joint4` ≤ −25°): an elbow that
-   straightens or bends backwards makes the arm swing far out when it returns home. The base
-   follows a smoothed path; it departs from it toward the path that following the shopper's hands
-   would give only where an arm cannot otherwise reach its target.
+   straightens or bends backwards makes the arm swing far out when it returns home. The posture
+   stays close to the shopper's: a cost that grows over the last 10° before each arm joint's limit
+   keeps the arms from resting against their limits, the elbows follow the direction of the
+   shopper's elbows more closely while a hand holds, and the base turns with the shopper's shoulder
+   line (smoothed over 0.5 s of the recording) instead of turning to extend an arm's reach. The two
+   hands are kept apart by a constraint that stays on even where another constraint cannot be met.
+   The base follows a smoothed path; it departs from it toward the path that following the shopper's
+   hands would give only where an arm cannot otherwise reach its target.
 9. **Re-timing.** The motion stays within the robot's hardware limits: the arm joint speeds within
    the actuators' no-load speeds, the arm joint torques (gravity plus the inertial torque of the
    motion) within the actuators' peak torques, the mobile base's speed, acceleration and jerk within
@@ -81,8 +91,9 @@ From the robot description ([`retarget/robotis_ffw_sh5`](../retarget/robotis_ffw
    actuator's speed. Where the shopper moves faster than that, the timeline is slowed and solved
    again, within a slow-down budget per episode; what still exceeds a limit after that is slowed
    further on the final motion without solving it again, so the path stays the same and only the
-   time grows. An episode whose limits cannot be met is kept and fails the rule `joint_torque`.
-   This produces the `tmap` time map.
+   time grows. In the same way the hand slows to at most 0.1 m/s in the last 3 cm before it
+   touches the product at a grasp. An episode whose limits cannot be met is kept and fails the rule
+   `joint_torque`. This produces the `tmap` time map.
 10. **Home transitions.** Between home and the edge of the window the arms move in a smooth
     joint-space transition that stays clear of the counter, the product and the other hand. The
     base follows slowly and returns to its start pose after the window.
@@ -129,29 +140,29 @@ Result on the 111 released episodes:
 | | episodes |
 |---|---|
 | released | 111 |
-| pass the check | 96 |
-| fail the check (the `rejected` split) | 15 |
+| pass the check | 102 |
+| fail the check (the `rejected` split) | 9 |
 | fail `joint_torque` | 0 |
 | fail `product_path` | 5 |
-| fail `hand_overlap` | 5 |
-| fail `idle_hand` | 2 |
+| fail `hand_overlap` | 2 |
 | fail `touch_after_release` | 2 |
 | fail `grasp_contact` | 1 |
-| fail `product_in_hand` | 1 |
+| fail `idle_hand` | 1 |
 | fail `arm_branch` | 1 |
+| fail `product_in_hand` | 0 |
 
 No episode fails the other rules. An episode can fail several rules, so the rule counts add up to
-more than 15. The time splits of the passing episodes are train 72, val 11 and test 10; 3 fall on a
+more than 9. The time splits of the passing episodes are train 77, val 11 and test 11; 3 fall on a
 block boundary and are in no split.
 
 ## Figures
 
-| | released (111 episodes) | passing (96 episodes) |
+| | released (111 episodes) | passing (102 episodes) |
 |---|---|---|
-| output steps at 20 fps | 30,362 | 25,871 |
+| output steps at 20 fps | 35,650 | 32,448 |
 | language tasks | 12 | 12 |
 
-* **Steps per episode:** 157 / 271 / 412 (min / median / max).
+* **Steps per episode:** 207 / 300 / 521 (min / median / max).
 * **Speed:** re-timed to stay within the joint speed, torque, base and steering limits (step 9);
   `source_frame` maps every step to its human frame.
 * **Product:** the released product path rides in the robot hand, so between grasp and release it
@@ -159,4 +170,4 @@ block boundary and are in no split.
   match the human: a passing episode has no run of 5 or more steps, within the first or last 15
   steps of a carry, in which the product is more than 30 mm from the human product path (rule
   `product_path`). The per-episode deviations are in `PREFIX_obj.json -> track`.
-* **Size:** raw outputs 13 MB, LeRobot 14 MB (v3.0) / 18 MB (v2.1).
+* **Size:** raw outputs 15 MB, LeRobot 17 MB (v3.0) / 22 MB (v2.1).
