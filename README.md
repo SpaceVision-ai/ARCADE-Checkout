@@ -47,21 +47,16 @@ hands and product pose. Right: the same episode on the ROBOTIS FFW-SH5 humanoid,
 - **Three robots that share almost nothing**, all built from the same human release:
   - **ROBOTIS FFW-SH5**: a mobile humanoid with 20-joint dexterous hands
   - **UR10e + Robotiq 2F-140**: two fixed industrial arms with parallel grippers
-  - **Unitree G1**: a whole-body humanoid with three-finger hands, standing on a step
+  - **Unitree G1**: a whole-body humanoid with three-finger hands (being rebuilt for a more natural posture, see below)
 - **69 episodes pass the check on all three robots.**
 - **Adding a robot means another retargeting**, not another recording.
 - **Every robot step keeps the session frame** of the human frame it came from.
 
-<table>
-<tr>
-<td width="50%"><img src="robots/docs/media/ur10e_human_vs_robot.webp" width="100%" alt="The recorded shopper and the same episode on two UR10e arms with Robotiq 2F-140 grippers"></td>
-<td width="50%"><img src="robots/docs/media/g1_human_vs_robot.webp" width="100%" alt="The recorded shopper and the same episode on the Unitree G1 humanoid with Dex3-1 hands"></td>
-</tr>
-<tr>
-<td><sub>The same recordings on two UR10e arms with Robotiq 2F-140 grippers (<a href="robots/docs/RETARGETING_UR10E.md">how</a>)</sub></td>
-<td><sub>and on the Unitree G1 with Dex3-1 hands, standing on a step (<a href="robots/docs/RETARGETING_G1.md">how</a>)</sub></td>
-</tr>
-</table>
+<img src="robots/docs/media/ur10e_human_vs_robot.webp" width="50%" alt="The recorded shopper and the same episode on two UR10e arms with Robotiq 2F-140 grippers">
+
+<sub>The same recordings on two UR10e arms with Robotiq 2F-140 grippers (<a href="robots/docs/RETARGETING_UR10E.md">how</a>)</sub>
+
+> **Unitree G1: being rebuilt.** In release 1.1.0 the G1 stands on a 0.35 m step and has to fold its legs and trunk to reach the counter, which is not a posture a humanoid should work in; the robot-side check of 1.1.0 does not test posture. We are retargeting the G1 again, standing lower with an upright trunk, and will replace the data and the preview in a later release. The 1.1.0 data stays available ([how it was made](robots/docs/RETARGETING_G1.md)).
 
 ### 3 · Checked, honest data
 

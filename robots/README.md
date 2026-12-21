@@ -370,12 +370,7 @@ human grasp. The product keeps the human path, lightly smoothed while held
 ([method](docs/RETARGETING_G1.md)). The robot description comes from Unitree at a fixed commit
 ([retarget/unitree_g1_dex3](retarget/unitree_g1_dex3/README.md)).
 
-<img src="docs/media/g1_human_vs_robot.webp" width="100%" alt="Left: the recorded shopper picks up a box with the right hand and passes it to the left hand. Right: the Unitree G1 replays the retargeted trajectory, standing on a step where the shopper stood">
-
-<sub>Episode `J08452_right` (a pass from the right hand to the left). Left: the recorded human demonstration. Right: the Unitree G1 replaying the released joint
-trajectories and pelvis pose (kinematic replay), seen from closer than the left panel: the G1 is about 1.3 m tall and stands
-on the 0.35 m step; the counter top is 0.80 m above the floor. On the timeline, bars show when each hand holds the product
-and triangles the shopper's grasp and release events. ▶ <a href="docs/media/g1_human_vs_robot.mp4">MP4, 1080p, two episodes</a></sub>
+> **Being rebuilt.** In release 1.1.0 the G1 stands on a 0.35 m step and has to fold its legs and trunk to reach the counter, which is not a posture a humanoid should work in; the robot-side check of 1.1.0 does not test posture, so episodes with this posture are marked as passing. We are retargeting the G1 again, standing lower with an upright trunk, and will replace the data and the preview video in a later release. Until then, treat the G1 data as a reach study, not as reference motion. The preview of the 1.1.0 motion is still in the repository: <a href="docs/media/g1_human_vs_robot.mp4">MP4, 1080p, two episodes</a>.
 
 | | figure | what it means |
 |---|---|---|
