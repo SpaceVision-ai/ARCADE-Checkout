@@ -1,5 +1,61 @@
 # Changelog
 
+## 1.1.1
+
+Processed 2026-12-13. Only ARCADE-Checkout-FFW-SH5 changes; it is retargeted again from the same
+ARCADE-Checkout-Human 1.1.0 release. ARCADE-Checkout-UR10e and ARCADE-Checkout-G1 stay at 1.1.0. The LeRobot
+data format and the sample episodes are unchanged; the robot-side check has four new rules. All three FFW-SH5
+sample episodes now pass the check, so their LeRobot order is `J00601_right`, `J02562_right`, `J03826_left`.
+
+* **Within the robot's hardware limits.** The motion is a kinematic reference that keeps the arm joint
+  speeds within the actuators' no-load speeds, the arm joint torques (gravity plus the inertial torque of
+  the motion) within their peak torques, the mobile base's speed, acceleration and jerk within the
+  swerve-drive controller's limits, and the steering rate within its actuator's speed. Where the shopper
+  moves faster than that, the timeline is slowed; what still exceeds a limit is slowed further without
+  solving the motion again, so the path stays the same and only the time grows. The base follows a smoothed
+  path and departs from it only where an arm cannot otherwise reach.
+* **Four new check rules.** `arm_speed`, `base_acceleration` and `steering_rate` check the released motion
+  against these limits; `joint_torque` labels an episode in which the re-timing could not meet them: none in
+  this release ([rules](docs/RETARGETING_FFW_SH5.md#robot-side-check)). Rules that measure how long a defect
+  lasts count it in the steps before the final slow-down, so slowing an episode down does not make it fail.
+  The FFW-SH5 video at the top of the READMEs now shows `J04034_left`, a passing hand-over from the full
+  releases.
+* **Posture closer to the shopper's.** The arm joints are kept off their limits instead of resting
+  against them, the elbows follow the direction of the shopper's elbows while a hand holds, and the base
+  turns with the shopper's shoulder line (smoothed on the recording's timeline, so slowing an episode down
+  does not change it) instead of turning to extend an arm's reach. The two hands are kept apart by a
+  constraint that now stays on even where another constraint cannot be met.
+* **Hands lifted straight up over the counter.** A hand that would go below the counter top or below a
+  surface the product rests on is lifted straight up, with its orientation and horizontal position
+  unchanged and the lift faded in and out, instead of being pushed sideways; the held product stays on the
+  human path at the pick and the release.
+* **A gentler approach to the grasp.** Just before a grasp, the fingers that would touch the product early
+  open only as far as needed to stay off its surface, and the hand slows down in the last few centimetres;
+  like the other slow-downs, this stretches the time without changing the path.
+* **Fingers against each other while holding.** The grasp solution for each hold is checked against every
+  pair of finger links, including links that come into contact only after the fingers close; before, only the
+  pairs close at the start were checked.
+* **Grasps that also clear the surface at the pick.** Among the possible grasps, the one that keeps the hand
+  above the surface the product rests on is preferred at the pick as well as at the release.
+* **Releases that follow the shopper's last sideways push.** When the shopper slides the product into place
+  before letting go, the product follows that path as the fingers open, instead of dropping straight down.
+* **Still kinematic.** No contact forces, and not executed on a robot. Physical validation is a separate
+  stage, in a physics simulation with a learned controller; the episodes that pass it will be published in
+  a later release.
+* The sample, the release summary, the check figure and the FFW-SH5 videos are rebuilt.
+
+| ARCADE-Checkout-FFW-SH5 | 1.1.0 | 1.1.1 |
+|---|---|---|
+| episodes released | 111 | 111 |
+| pass the robot-side check | 84 | 102 |
+| failed rules | `product_path` 9, `hand_overlap` 7, `finger_self_collision` 5, `idle_hand` 5, `arm_branch` 2, `touch_after_release` 2, `finger_speed` 1, `grasp_contact` 1 | `product_path` 5, `hand_overlap` 2, `touch_after_release` 2, `grasp_contact` 1, `idle_hand` 1, `arm_branch` 1 |
+| steps (passing) | 26,303 (19,411) | 35,650 (32,448) |
+| steps per episode, min / median / max | 142 / 227 / 420 | 207 / 300 / 521 |
+| splits train / val / test / boundary | 66 / 10 / 8 / 0 | 77 / 11 / 11 / 3 |
+
+69 episodes now pass the check on all three robots (57 in 1.1.0). The 1.1.0 data stays available as the
+`v1.1.0` revision of the Hugging Face dataset.
+
 ## 1.1.0
 
 Processed 2026-11-25 (FFW-SH5: 2026-12-02; UR10e: 2026-12-01). All three robot datasets are rebuilt from ARCADE-Checkout-Human 1.1.0.

@@ -123,7 +123,7 @@ def check_file(path):
     section, bad, stack = default, [], []
     lines = path.read_text().splitlines()
     if "CHANGELOG" in path.name:   # only the section of this release: older sections quote older releases
-        lines = lines[:next((k for k, l in enumerate(lines) if l.startswith("## ") and k > 0 and not l.startswith("## " + S["human"]["version"])), len(lines))]
+        lines = lines[:next((k for k, l in enumerate(lines) if l.startswith("## ") and k > lines.index(next(x for x in lines if x.startswith("## ")))), len(lines))]
     for i, line in enumerate(lines, 1):
         if line.startswith("#"):   # a heading names its dataset; a sub-heading without one keeps its parent's
             lv = len(line) - len(line.lstrip("#")); hs = [ds for k, ds in KEYS if re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w])", line)]
