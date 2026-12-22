@@ -1,5 +1,55 @@
 # Changelog
 
+## 1.1.2
+
+Processed 2026-12-22. Only ARCADE-Checkout-G1 changes; it is retargeted again from the same
+ARCADE-Checkout-Human 1.1.0 release. ARCADE-Checkout-FFW-SH5 stays at 1.1.1 and ARCADE-Checkout-UR10e at
+1.1.0. The LeRobot data format is unchanged; the robot-side check of the G1 has twelve new rules, and the
+G1 sample holds other episodes.
+
+* **A low step and the shopper's trunk.** In 1.1.0 the G1 stood on a 0.35 m step and folded its legs and
+  trunk over the counter to reach the products, a posture the check
+  did not test. It now stands on a 0.05 m step (`stand`), and its torso tilt and pelvis heading follow the
+  shopper's trunk: 4° from upright in the median, the shopper's 6°. The arms pay for it: the upper arm is
+  69° from hanging in the median (39° before, the shopper's 24°). We take raised arms to be more natural
+  for a short humanoid at this counter than a folded body.
+* **Within the robot's hardware limits.** The timeline is slowed where the shopper's timing would take a
+  joint over its motor speed or peak torque (whole-body inverse dynamics with the ground forces and the
+  held product) or the balance point out of the soles; the path stays the same and only the time grows
+  (2.3 times as many steps as source frames over the dataset). Each grasp, and how hard the fingers
+  close, is chosen at the Dex3-1 finger torques with an estimated product mass; the hand that takes the
+  product in a hand-over may come from below, palm up.
+* **Twelve new check rules** ([rules](docs/RETARGETING_G1.md#robot-side-check)). Hardware limits:
+  `joint_limit`, `joint_speed_spec`, `joint_torque`, `ground_force`, `foot_moves`, `self_collision`,
+  `grip_force`, `product_moves_in_hand`. Posture, against the shopper's own body: `joint_limit_dwell`,
+  `trunk_lean`, `trunk_twist`, `arm_flip`. `check` in `g1_dex3_obj.json` gains four per-episode extremes
+  for the posture rules.
+* **What still fails.** 64 episodes pass every contact, grasp and hardware rule and 59 every posture
+  rule; 47 pass both. In 52 episodes a joint rests against its limit for more than 2 s
+  (`joint_limit_dwell`: a knee in 37 of them, a wrist in 29, an ankle in 21). In 35 episodes the product
+  turns in the hand faster than a three-finger hand can follow (`product_moves_in_hand`), 28 of them
+  episodes in which both hands handle the product. All of them are released with their labels.
+* **Sample and video.** The three episodes of the human sample all fail the new G1 check, so the G1
+  sample now holds two passing episodes from the full release, `J06456_left` (a hand-over) and
+  `J06705_right`, and `J03826_left`, which fails (`joint_limit_dwell`, `product_moves_in_hand`). The G1
+  video shows `J06456_left` and `J06705_right`; the robot panel of the renderer is centred higher, on the
+  hands.
+* **Still kinematic.** No contact forces, and not executed on a robot.
+* The G1 sample, the release summary, the check figure and the G1 videos are rebuilt.
+
+| ARCADE-Checkout-G1 | 1.1.0 | 1.1.2 |
+|---|---|---|
+| step height | 0.35 m | 0.05 m |
+| episodes released | 111 | 111 |
+| pass the robot-side check | 95 (contact and grasp rules only) | 47 |
+| failed rules | `not_gripping` 7, `hand_in_product` 5, `hand_contact` 4, `no_contact` 3, `counter` 1, `hand_in_product_before_grasp` 1 | `joint_limit_dwell` 52, `product_moves_in_hand` 35, `hand_in_product` 13, `self_collision` 10, `not_gripping` 6, `joint_torque` 5, `ground_force` 5, `hand_in_product_after_release` 2, `counter` 2, `foot_slide` 1, `hand_in_product_before_grasp` 1, `no_contact` 1 |
+| steps (passing) | 14,107 (12,310) | 28,840 (9,167) |
+| steps per episode, min / median / max | 60 / 124 / 234 | 128 / 245 / 568 |
+| splits train / val / test / boundary | 71 / 10 / 11 / 3 | 33 / 5 / 7 / 2 |
+
+37 episodes now pass the check on all three robots (69 before, when the G1 check had no hardware or posture
+rules). The 1.1.0 data stays available as the `v1.1.0` revision of the Hugging Face dataset.
+
 ## 1.1.1
 
 Processed 2026-12-13. Only ARCADE-Checkout-FFW-SH5 changes; it is retargeted again from the same

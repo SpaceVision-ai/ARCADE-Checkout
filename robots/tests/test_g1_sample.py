@@ -12,8 +12,8 @@ ROOT = os.path.join(HERE, "..", "samples")
 RT = os.path.join(ROOT, "g1_dex3_sample", "g1_dex3")
 LR21 = os.path.join(ROOT, "lerobot_g1_dex3_v2.1")
 LR30 = os.path.join(ROOT, "lerobot_g1_dex3_v3.0")
-EPS = ["J00601_right", "J02562_right", "J03826_left"]
-ORDER = ["J03826_left", "J00601_right", "J02562_right"]   # LeRobot order: checked episodes first, then the rejected ones
+EPS = ["J03826_left", "J06456_left", "J06705_right"]
+ORDER = ["J06456_left", "J06705_right", "J03826_left"]   # LeRobot order: checked episodes first, then the rejected ones
 
 
 def _jids(ik):
@@ -51,12 +51,12 @@ def test_tasks_follow_the_robot_holds():
     obm = json.load(open(RT + "_obj.json"))["episodes"]
     assert g1.task_sentence(obm["J03826_left"]["dims"]["shape"], obm["J03826_left"]["holding"]) == (
         "Pick up the bottle from the checkout counter with the left hand, pass it to the right hand, and put it down.")
-    assert g1.task_sentence(obm["J02562_right"]["dims"]["shape"], obm["J02562_right"]["holding"]) == (
-        "Pick up the box from the checkout counter with the right hand and put it down.")
-    assert [obm[j]["task_kind"] for j in EPS] == ["one_hand", "one_hand", "pass"]
+    assert g1.task_sentence(obm["J06705_right"]["dims"]["shape"], obm["J06705_right"]["holding"]) == (
+        "Pick up the bottle from the checkout counter with the right hand and put it down.")
+    assert [obm[j]["task_kind"] for j in EPS] == ["pass", "pass", "one_hand"]
 
 def test_every_episode_is_released_with_its_check():
-    """The sample holds one episode that passes the robot-side check and two rejected ones, labelled with the rules they fail."""
+    """The sample holds two episodes that pass the robot-side check and a rejected one, labelled with the rules it fails."""
     obm = json.load(open(RT + "_obj.json"))["episodes"]
     eps = [json.loads(line) for line in open(os.path.join(LR21, "meta", "episodes.jsonl"))]
     assert [e["source_episode_id"] for e in eps] == ORDER
@@ -108,7 +108,7 @@ def test_lerobot_v30_matches_v21():
                                    .column("observation.state").to_pylist(), np.float32) for i in range(len(EPS))])
     assert np.array_equal(s30, s21)
     ep = pq.read_table(os.path.join(LR30, "meta", "episodes", "chunk-000", "file-000.parquet"))
-    assert ep.column("check_passed").to_pylist() == [True, False, False] and "physics_all_held" not in ep.column_names
+    assert ep.column("check_passed").to_pylist() == [True, True, False] and "physics_all_held" not in ep.column_names
 
 
 def test_urdf_fk_reproduces_the_fingertips():

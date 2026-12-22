@@ -103,38 +103,44 @@
  "g1_dex3": {
   "dataset": "ARCADE-Checkout-G1",
   "episodes": 111,
-  "passed": 95,
-  "rejected": 16,
+  "passed": 47,
+  "rejected": 64,
   "failed_rules": {
-   "not_gripping": 7,
-   "hand_in_product": 5,
-   "hand_contact": 4,
-   "no_contact": 3,
-   "counter": 1,
-   "hand_in_product_before_grasp": 1
+   "joint_limit_dwell": 52,
+   "product_moves_in_hand": 35,
+   "hand_in_product": 13,
+   "self_collision": 10,
+   "not_gripping": 6,
+   "joint_torque": 5,
+   "ground_force": 5,
+   "hand_in_product_after_release": 2,
+   "counter": 2,
+   "foot_slide": 1,
+   "hand_in_product_before_grasp": 1,
+   "no_contact": 1
   },
   "splits": {
-   "train": 71,
-   "val": 10,
-   "test": 11,
-   "boundary": 3,
-   "rejected": 16
+   "train": 33,
+   "val": 5,
+   "test": 7,
+   "boundary": 2,
+   "rejected": 64
   },
-  "steps": 14107,
-  "steps_passing": 12310,
+  "steps": 28840,
+  "steps_passing": 9167,
   "steps_per_episode": {
-   "min": 60,
-   "median": 124,
-   "max": 234
+   "min": 128,
+   "median": 245,
+   "max": 568
   },
   "language_tasks": 12,
-  "language_tasks_passing": 12,
+  "language_tasks_passing": 11,
   "fps": 20,
   "size_mb": {
-   "lerobot_v3.0": 7.9,
-   "lerobot_v2.1": 10.1,
-   "raw": 4.6
+   "lerobot_v3.0": 14.6,
+   "lerobot_v2.1": 19.5,
+   "raw": 9.1
   }
  },
- "all_three_robots_pass": 69
+ "all_three_robots_pass": 37
 }

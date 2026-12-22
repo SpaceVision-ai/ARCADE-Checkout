@@ -13,12 +13,12 @@
  },
  "counter_h": 0.8,
  "stand": {
-  "height": 0.35,
+  "height": 0.05,
   "x0": -1.261,
   "x1": -0.187,
   "y0": -1.34,
   "y1": 1.041,
-  "note": "the robot stands on a step of this height (m) in front of the counter, so the counter top is at a working height for its arms; footprint in the counter frame"
+  "note": "the robot stands on a low step of this height (m) in front of the counter; footprint in the counter frame"
  },
  "counter_edge": {
   "note": "near edge x(y) of the counter that the robot's legs, pelvis and torso stay behind",
@@ -89,14 +89,15 @@
  },
  "args": {
   "fps": 19.94,
-  "stance": "fixed: both feet stay where they start (no steps)"
+  "stance": "fixed: both feet stay where they start (no steps)",
+  "trunk": "the torso tilt and the pelvis heading follow the shopper's trunk"
  },
  "episodes": [
-  "J00601_right",
-  "J02562_right",
-  "J03826_left"
+  "J03826_left",
+  "J06456_left",
+  "J06705_right"
  ],
  "provenance": {
-  "processed": "2026-11-25"
+  "processed": "2026-12-22"
  }
 }

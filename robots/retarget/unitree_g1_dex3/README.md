@@ -6,9 +6,8 @@ The third retargeting target is a humanoid:
 * a Unitree **Dex3-1** hand on each arm, with three fingers and 7 joints: thumb 3, index 2, middle 2;
 * a free-floating pelvis.
 
-The robot is about 1.3 m tall. In the data it does not stand on the floor but on a step 0.35 m
-high in front of the counter, so that the counter top (0.80 m above the floor) is at a working
-height for its arms. The step is part of the data, not of the robot description: the fetched URDF
+The robot is about 1.3 m tall. In the data it does not stand on the floor but on a low step, 0.05 m
+high, in front of the counter (the counter top is 0.80 m above the floor). The step is part of the data, not of the robot description: the fetched URDF
 and MJCF hold the robot only, and the step is recorded as `stand` (height and footprint) in
 `g1_dex3_ik.json` and in `meta/arcade.json` ([docs/RETARGETING_G1.md](../../docs/RETARGETING_G1.md#the-step)).
 The preview renderer draws it from there.
@@ -47,7 +46,7 @@ tips = g1.fingertips(state)                # {hand: (3, 3)} thumb, index and mid
 
 * **Pelvis pose.** In the raw outputs the pelvis pose `[x, y, z, qx, qy, qz, qw]` is in the counter
   frame (counter top at `z = 0`). In the LeRobot state it is in the robot world (floor at `z = 0`):
-  `z` is raised by `counter_h`. The feet are on the step, whose top is at `z = 0.35` in the robot
+  `z` is raised by `counter_h`. The feet are on the step, whose top is at `z = 0.05` in the robot
   world. The quaternion is scalar-last.
 * **MuJoCo.** MuJoCo's free joint stores the quaternion scalar-first; `arcade_retarget.render.G1Scene`
   converts it.

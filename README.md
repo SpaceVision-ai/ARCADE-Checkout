@@ -8,7 +8,7 @@ reconstructed in 3D and retargeted to the robot you use.**
 Already on three: a dexterous humanoid, two industrial arms and a whole-body humanoid, as LeRobot datasets.<br>
 3D hands, body and product 6-DoF, and every grasp, release and hand-over between the two hands, labelled to the frame.
 
-[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE) [![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE-DATA) [![release 1.1.1](https://img.shields.io/badge/release-1.1.1-green.svg)](docs/DATASETS.md) [![python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/) [![LeRobot v3.0 and v2.1](https://img.shields.io/badge/LeRobot-v3.0%20%C2%B7%20v2.1-orange.svg)](https://github.com/huggingface/lerobot)
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE) [![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE-DATA) [![release 1.1.2](https://img.shields.io/badge/release-1.1.2-green.svg)](docs/DATASETS.md) [![python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/) [![LeRobot v3.0 and v2.1](https://img.shields.io/badge/LeRobot-v3.0%20%C2%B7%20v2.1-orange.svg)](https://github.com/huggingface/lerobot)
 
 **[① Try the free sample](https://huggingface.co/SpaceVision-AI)** &nbsp;→&nbsp; **② Check it your way** &nbsp;→&nbsp; **[③ License the full dataset: 30+ products and growing](#from-free-sample-to-licensed-dataset)**
 
@@ -47,16 +47,23 @@ hands and product pose. Right: the same episode on the ROBOTIS FFW-SH5 humanoid,
 - **Three robots that share almost nothing**, all built from the same human release:
   - **ROBOTIS FFW-SH5**: a mobile humanoid with 20-joint dexterous hands
   - **UR10e + Robotiq 2F-140**: two fixed industrial arms with parallel grippers
-  - **Unitree G1**: a whole-body humanoid with three-finger hands (being rebuilt for a more natural posture, see below)
-- **69 episodes pass the check on all three robots.**
+  - **Unitree G1**: a whole-body humanoid with three-finger hands, holding its trunk the way the shopper does
+- **37 episodes pass the check on all three robots.**
 - **Adding a robot means another retargeting**, not another recording.
 - **Every robot step keeps the session frame** of the human frame it came from.
 
-<img src="robots/docs/media/ur10e_human_vs_robot.webp" width="50%" alt="The recorded shopper and the same episode on two UR10e arms with Robotiq 2F-140 grippers">
+<table>
+<tr>
+<td width="50%"><img src="robots/docs/media/ur10e_human_vs_robot.webp" width="100%" alt="The recorded shopper and the same episode on two UR10e arms with Robotiq 2F-140 grippers"></td>
+<td width="50%"><img src="robots/docs/media/g1_human_vs_robot.webp" width="100%" alt="The recorded shopper and the same episode on the Unitree G1 humanoid with Dex3-1 hands"></td>
+</tr>
+<tr>
+<td><sub>The same recordings on two UR10e arms with Robotiq 2F-140 grippers (<a href="robots/docs/RETARGETING_UR10E.md">how</a>)</sub></td>
+<td><sub>and on the Unitree G1 with Dex3-1 hands, its trunk following the shopper's (<a href="robots/docs/RETARGETING_G1.md">how</a>)</sub></td>
+</tr>
+</table>
 
-<sub>The same recordings on two UR10e arms with Robotiq 2F-140 grippers (<a href="robots/docs/RETARGETING_UR10E.md">how</a>)</sub>
-
-> **Unitree G1: being rebuilt.** In release 1.1.0 the G1 stands on a 0.35 m step and has to fold its legs and trunk to reach the counter, which is not a posture a humanoid should work in; the robot-side check of 1.1.0 does not test posture. We are retargeting the G1 again, standing lower with an upright trunk, and will replace the data and the preview in a later release. The 1.1.0 data stays available ([how it was made](robots/docs/RETARGETING_G1.md)).
+> **Unitree G1, rebuilt in 1.1.2.** In release 1.1.0 the G1 stood on a 0.35 m step and folded its legs and trunk over the counter. It now stands on a 0.05 m step and its trunk follows the shopper's; the price is raised arms. The check now covers the robot's hardware limits and its posture, which the 1.1.0 check did not: 47 of 111 episodes pass. Not solved yet: in 52 episodes a joint (mostly a knee) rests against its limit for more than 2 s, and in 35 the product turns in the hand faster than the hand can follow, mostly in hand-overs ([details](robots/docs/RETARGETING_G1.md#robot-side-check)).
 
 ### 3 · Checked, honest data
 
@@ -81,7 +88,7 @@ its counts and check results, and preview episodes from it.
 |---|---|---|
 | 114 episodes on [Hugging Face](https://huggingface.co/SpaceVision-AI) and in this repository, free for non-commercial research | same layout, same checks and same robots as the licensed data: load it with LeRobot, replay it, read every check result | **30+ products, 10+ people, 4,600+ episodes, and growing**; **research license from $2,000**, RGB video and camera calibration included; volume and format agreed with you: **[contact us](mailto:contact@space-vision.ai?subject=ARCADE-Checkout%20license)** |
 
-| | free sample (release 1.1.1) | **licensed dataset** |
+| | free sample (release 1.1.2) | **licensed dataset** |
 |---|---|---|
 | **recordings** | 1 session | **360+ recordings** |
 | **people** | 1 shopper | **10+ people** |
@@ -109,7 +116,7 @@ its counts and check results, and preview episodes from it.
 |---|---|
 | FFW-SH5 | a mobile base with a fixed lift and elbow limits |
 | two UR10e | two fixed arms re-timed toward their joint limits |
-| G1 | a humanoid placed on a step so that it reaches the counter like the shopper |
+| G1 | a humanoid that keeps its feet in place and holds its trunk like the shopper, slowed to its joint limits |
 
 **To get the demonstrations on your robot:**
 
@@ -151,7 +158,7 @@ ARCADE-Checkout/
 │   ├── samples/          4 episodes in the release format, with their product masks
 │   └── docs/             format, coordinate frames, method
 ├── robots/               robot data: LeRobot exporter, robot description fetchers, renderer (pip package arcade-retarget)
-│   ├── samples/          the same 3 episodes per robot: LeRobot v3.0 and v2.1, raw outputs
+│   ├── samples/          3 episodes per robot: LeRobot v3.0 and v2.1, raw outputs
 │   ├── retarget/         one folder per robot: fetches its description from the maker's repository
 │   │   ├── robotis_ffw_sh5/
 │   │   ├── universal_robots_ur10e_robotiq_2f140/
@@ -164,7 +171,7 @@ ARCADE-Checkout/
 
 ## Start here
 
-**Every dataset ships a small sample in the exact release format** (4 human episodes; the same 3 episodes on
+**Every dataset ships a small sample in the exact release format** (4 human episodes; 3 episodes on
 every robot), so one clone is enough:
 
 ```bash
@@ -193,7 +200,7 @@ The same call loads the passing episode of the other robot samples: `root="robot
 - **Where**: [SpaceVision AI on Hugging Face](https://huggingface.co/SpaceVision-AI), with gated access.
 - **Access**: request access on a dataset's page, then log in once with `hf auth login` (`pip install huggingface_hub`).
 - **Download into `data/`** at the repository root. Git ignores it, and the examples in this repository use these paths.
-- **Version**: the Hugging Face datasets are at 1.1.0 (Human, UR10e, G1) and 1.1.1 (FFW-SH5). The version of a download is in
+- **Version**: the Hugging Face datasets are at 1.1.0 (Human, UR10e), 1.1.1 (FFW-SH5) and 1.1.2 (G1). The version of a download is in
   `meta/info.json -> release_version` (human) and `meta/arcade.json -> retarget.version` (robots: the human release they were built from).
 
 | dataset | on Hugging Face | download into | contents |
@@ -284,7 +291,7 @@ All three robot datasets come from the same human episodes, but the robots do no
 |---|---|---|---|
 | **FFW-SH5** | 20-joint five-finger hands | the hands follow the shopper's hand pose and finger shape frame by frame, with the fingers solved onto the product while holding; the product is attached to the robot hand while carried | re-timed to stay within the joint speed, torque, base and steering limits |
 | **Two UR10e** | parallel-jaw grippers | nothing follows the shopper frame by frame: a grasp is planned per hold on the product and the arm tracks the product | re-timed toward joint velocity and acceleration limits, which makes it the slowest of the three |
-| **G1** | three-finger hands | the approach follows the shopper's fingertips, and a grasp is planned per hold near the human grasp; the product keeps the human path, lightly smoothed while held | the human timing, slowed around hand-over grabs, with its feet fixed on a 0.35 m step |
+| **G1** | three-finger hands | the approach follows the shopper's fingertips, and a grasp is planned per hold near the human grasp; the product keeps the human path, lightly smoothed while held | slowed to stay within the joint speed and torque limits and around hand-over grabs, with its feet fixed on a 0.05 m step and its trunk following the shopper's |
 
 The full comparison, and what a kinematic retargeting does and does not determine about a grasp: [robots → Hands and grippers](robots/README.md#hands-and-grippers).
 
@@ -314,13 +321,13 @@ instead of removing it.
 | ARCADE-Checkout-Human | 114 | 111 (quality check) | 3 |
 | ARCADE-Checkout-FFW-SH5 | 111 | 102 (robot-side check) | 9 |
 | ARCADE-Checkout-UR10e | 110 | 85 (robot-side check) | 25 |
-| ARCADE-Checkout-G1 | 111 | 95 (robot-side check) | 16 |
+| ARCADE-Checkout-G1 | 111 | 47 (robot-side check) | 64 |
 
-- **69 episodes pass the check on all three robots.**
+- **37 episodes pass the check on all three robots.**
 - **The UR10e data has 110 episodes** because one of the 111 passing human episodes has no UR10e trajectory
   (`J06112_left`: for one of its holds the grasp planner found no grasp that either arm can reach).
 - **The samples show both cases**: the human sample includes one episode that fails the quality check (`J06564_right`),
-  and `J00601_right` is rejected by the UR10e and G1 robot-side checks.
+  `J00601_right` is rejected by the UR10e robot-side check, and `J03826_left` by the UR10e and G1 checks.
 
 ![Episodes failing each rule, per dataset](docs/media/check_summary.png)
 
@@ -331,8 +338,8 @@ Rule definitions: [human](human/docs/METHOD.md#quality-check) · [FFW-SH5](robot
 
 | | human data (`human/`) | robot data (`robots/`) |
 |---|---|---|
-| **In the repository now** | 4 episodes in the release format (3 pass the quality check, 1 fails it and is kept as an example) with their product masks, and the code | the same 3 episodes per robot in LeRobot v3.0 and v2.1 plus the raw outputs, and the code |
-| **Full dataset** | release 1.1.0: 114 episodes (111 pass the quality check), 40 MB without the masks; masks for every episode are in the Hugging Face release.<br>On [Hugging Face](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-Human) (gated access) | release 1.1.1, LeRobot v3.0:<br>• FFW-SH5 111 episodes (102 pass the robot-side check), 17 MB<br>• dual UR10e + Robotiq 2F-140 110 episodes (85 pass), 13 MB<br>• Unitree G1 + Dex3-1 111 episodes (95 pass), 8 MB<br>On Hugging Face, gated access: [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5), [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e), [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1) |
+| **In the repository now** | 4 episodes in the release format (3 pass the quality check, 1 fails it and is kept as an example) with their product masks, and the code | 3 episodes per robot in LeRobot v3.0 and v2.1 plus the raw outputs (the same 3 on FFW-SH5 and UR10e; the G1 sample holds two passing episodes of its own and one of them), and the code |
+| **Full dataset** | release 1.1.0: 114 episodes (111 pass the quality check), 40 MB without the masks; masks for every episode are in the Hugging Face release.<br>On [Hugging Face](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-Human) (gated access) | release 1.1.1, LeRobot v3.0:<br>• FFW-SH5 111 episodes (102 pass the robot-side check), 17 MB<br>• dual UR10e + Robotiq 2F-140 110 episodes (85 pass), 13 MB<br>• Unitree G1 + Dex3-1 111 episodes (47 pass), 15 MB (release 1.1.2)<br>On Hugging Face, gated access: [ARCADE-Checkout-FFW-SH5](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-FFW-SH5), [ARCADE-Checkout-UR10e](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-UR10e), [ARCADE-Checkout-G1](https://huggingface.co/datasets/SpaceVision-AI/ARCADE-Checkout-G1) |
 | **Format** | HDF5 · JSON · OBJ · PNG | LeRobot (parquet), state only |
 | **Good for** | • grasp and hand-over timing<br>• bimanual coordination<br>• product pose tracking<br>• retargeting to robot hands | • prototyping and evaluating state-based policies for a mobile bimanual humanoid, a whole-body humanoid with three-finger hands, or two arms with parallel grippers<br>• retargeting research |
 | **Not suitable for** | • measuring accuracy against a reference (there is no motion-capture ground truth; the mask agreement is self-consistency)<br>• in-hand rotation of the carried product (its pose is constrained by the hand)<br>• conclusions across people or sites from this sample alone (one shopper, one session, 5 products; the licensed dataset has 10+ people) | • running on hardware without physical validation (the trajectories are kinematic and were not executed on a robot; the FFW-SH5 motion stays within the robot's joint speed, torque, base and steering limits, and physical validation is a separate stage whose passing episodes come in a later release)<br>• contact-rich control (no contact forces) |
@@ -348,7 +355,7 @@ Rule definitions: [human](human/docs/METHOD.md#quality-check) · [FFW-SH5](robot
 | **Human: 3D quality** | product pose vs. camera masks, passing episodes:<br>IoU median 0.90 while held and 0.80 while resting<br>97.7 % of frames with masks reach IoU ≥ 0.5 | the posed product mesh lines up with the masks it was fitted to. This is self-consistency, not accuracy against an independent reference; `object/mask_iou` marks the frames where it fails |
 | **Robot: FFW-SH5** | ROBOTIS AI Worker FFW-SH5 (2 × 7-DoF arms, 2 × 20-joint hands, head, lift, swerve base)<br>**111** episodes released, **102** pass the robot-side check<br>35,650 steps at 20 fps (32,448 in the passing episodes)<br>12 language tasks | the hands follow the shopper's hands and the fingers are solved onto the product while holding. Where the shopper moves faster than the robot's joint speed, torque, base and steering limits allow, the robot is slowed down |
 | **Robot: two UR10e** | two Universal Robots UR10e arms with Robotiq 2F-140 grippers on fixed bases<br>**110** episodes released, **85** pass the robot-side check<br>in 65 of the 110 episodes both arms handle the product, in 45 one arm does everything<br>96,420 steps at 20 fps (72,425 in the passing episodes)<br>11 language tasks | planned around grasps and re-timed toward joint velocity and acceleration limits: the slowest of the three |
-| **Robot: G1** | Unitree G1 humanoid (29 body joints, free-floating pelvis) with Dex3-1 three-finger hands, standing on a 0.35 m step in front of the counter<br>**111** episodes released, **95** pass the robot-side check<br>14,107 steps at 20 fps (12,310 in the passing episodes)<br>12 language tasks | whole-body, feet in place; human timing, slowed around hand-over grabs. The G1 is about 1.3 m tall: without the step the counter top is at its waist |
+| **Robot: G1** | Unitree G1 humanoid (29 body joints, free-floating pelvis) with Dex3-1 three-finger hands, standing on a 0.05 m step in front of the counter<br>**111** episodes released, **47** pass the robot-side check<br>28,840 steps at 20 fps (9,167 in the passing episodes)<br>12 language tasks | whole-body, feet in place, the trunk following the shopper's; slowed where the joint speed and torque limits require it. The check covers contact, the hardware limits and posture: 52 episodes fail on a joint resting against its limit, 35 on the product turning in the hand |
 
 ![Six episodes, five products](human/docs/media/episodes_grid.webp)
 

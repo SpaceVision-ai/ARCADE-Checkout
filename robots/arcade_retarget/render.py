@@ -156,17 +156,17 @@ class G1Scene(RobotScene):
         self.base = self.qadr[next(m.joint(i).name for i in range(m.njnt) if m.jnt_type[i] == mujoco.mjtJoint.mjJNT_FREE)]
         self.names = g1.JOINT_NAMES
 
-    #: robot panel zoom (camera distance divided by this); the G1 is about 1.3 m tall, so the shared view shows it small.
-    #: The view keeps the feet and the step the robot stands on in the picture
+    #: robot panel zoom (camera distance divided by this); the G1 is about 1.3 m tall, so the shared view shows it small
     ZOOM = 1.15
 
     @staticmethod
     def robot_view(state: np.ndarray, counter_h: float, zoom: float):
         """Camera of the robot panel for an episode: the standard ARCADE direction, centred on the robot's chest
-        in front of the pelvis, ``zoom`` times closer than the shared view."""
+        in front of the pelvis, ``zoom`` times closer than the shared view. The hands work at head height, so the
+        view is centred above the pelvis to keep them in the picture."""
         from arcade_human import render as R
         x, y = np.median(state[:, 43]), np.median(state[:, 44])
-        return R.View(lookat=(float(x) + 0.12, float(y), float(np.median(state[:, 45])) - 0.05), distance=2.65 / zoom, azimuth=160.0,
+        return R.View(lookat=(float(x) + 0.12, float(y), float(np.median(state[:, 45])) + 0.12), distance=2.65 / zoom, azimuth=160.0,
                       elevation=-18.0)
 
     def set_robot(self, state):

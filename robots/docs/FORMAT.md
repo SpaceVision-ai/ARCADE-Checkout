@@ -20,8 +20,8 @@ split.
   counter top at `z = 0` (see [human/docs/COORDINATES.md](../../human/docs/COORDINATES.md)).
 * **Robot world.** The robot stands on a floor `counter_h` below the counter top (0.80 m,
   assumed), so `robot_world = counter_frame + [0, 0, counter_h]`. The swerve base's planar
-  joint `(x, y, yaw)` lives in this frame. The G1 does not stand on the floor but on a 0.35 m
-  step ([G1](#unitree-g1--dex3-1)): floor `z = 0`, top of the step `z = 0.35`, counter top `z = 0.80`.
+  joint `(x, y, yaw)` lives in this frame. The G1 does not stand on the floor but on a 0.05 m
+  step ([G1](#unitree-g1--dex3-1)): floor `z = 0`, top of the step `z = 0.05`, counter top `z = 0.80`.
 * **Output steps.** The retargeting may slow parts of an episode down when the robot cannot
   follow the human's speed, and stops the clock where the robot moves while the human does not
   (the home transitions; FFW-SH5: a few steps right after the last release). Each output step
@@ -309,17 +309,17 @@ finger joints are part of `q`. Frames and time follow the conventions above:
 
 * Cartesian values are in the counter frame.
 * Each output step is 1/19.94 s, and `tmap` is the fractional session frame of each step.
-* The robot follows the shopper's clock, except around hand-over grabs, where the timeline is
-  slowed. Several steps can then show the same session frame.
+* The robot follows the shopper's clock, slowed where its joint speed and torque limits require it
+  and around hand-over grabs. Several steps can then show the same session frame.
 * An episode covers only the human episode's core window (`core_window` in the human episode
   metadata; the episodes metadata `source_frames` gives its first and last session frame), not the
   lead-in and tail context the FFW-SH5 data keeps.
 
-**The robot stands on a step.** The G1 is about 1.3 m tall and the counter top is 0.80 m above the
-floor, so the data puts the robot on a 0.35 m step in front of the counter. The step is recorded
+**The robot stands on a low step.** The G1 is about 1.3 m tall and the counter top is 0.80 m above the
+floor; the data puts the robot on a 0.05 m step in front of the counter. The step is recorded
 as `stand` in `g1_dex3_ik.json` and in `meta/arcade.json`: its `height` and its footprint
 `x0, x1, y0, y1` in the counter frame. In the robot world the floor is `z = 0`, the top of the
-step `z = 0.35` and the counter top `z = 0.80`; the feet are on the step. A simulation of the data
+step `z = 0.05` and the counter top `z = 0.80`; the feet are on the step. A simulation of the data
 needs the step as well as the counter ([why](RETARGETING_G1.md#the-step)).
 
 ### `g1_dex3_ik.npz` (+ `.json`)
@@ -339,11 +339,12 @@ needs the step as well as the counter ([why](RETARGETING_G1.md#the-step)).
 
 * `kind`, `robot` (`g1_dex3`), `robot_type` and `urdf`;
 * `release`, `counter`, `counter_h`, `episodes` and `provenance`, as for FFW-SH5;
-* `stand`, the step the robot stands on: `height` (0.35 m) and its footprint `x0, x1, y0, y1`,
+* `stand`, the step the robot stands on: `height` (0.05 m) and its footprint `x0, x1, y0, y1`,
   counter frame;
 * `counter_edge`, the near edge `x(y)` of the counter that the legs, pelvis and torso stay behind;
 * `tip_offset_m`, the offset of the fingertip points along the last finger links;
-* `args`: `fps` and the `stance` (both feet stay where they start).
+* `args`: `fps`, the `stance` (both feet stay where they start) and the `trunk` (it follows the
+  shopper's).
 
 ### `g1_dex3_obj.npz` (+ `.json`)
 
@@ -363,8 +364,11 @@ needs the step as well as the counter ([why](RETARGETING_G1.md#the-step)).
 * `check`: `passed` and `failed` (the rule ids of
   [RETARGETING_G1.md](RETARGETING_G1.md#robot-side-check)), plus per-episode extremes of the
   robot-side measurements: `hand_in_product_max_mm`, `hands_min_distance_mm`,
-  `arm_body_min_distance_mm`, `arm_body_max_depth_mm`, `counter_max_mm`, `com_margin_min_mm` and
-  `foot_move_max_mm`.
+  `arm_body_min_distance_mm`, `arm_body_max_depth_mm`, `counter_max_mm`, `com_margin_min_mm`,
+  `foot_move_max_mm`, `joint_limit_dwell_max_s` with `joint_limit_dwell_joint` (the longest time a
+  leg, waist or arm joint stays within 2° of its limit, and that joint), and
+  `trunk_lean_over_human_max_deg` and `trunk_twist_over_human_max_deg` (how much further than the
+  shopper's the trunk leans and twists, at most).
 
 ### LeRobot dataset
 
@@ -373,7 +377,7 @@ differences:
 
 * `robot_type` is `unitree_g1_dex3`.
 * `observation.state` and `action` are **50-D**: the 43 joints, then the pelvis pose in the robot
-  world (floor `z = 0`; the robot stands on the step, whose top is `z = 0.35`).
+  world (floor `z = 0`; the robot stands on the step, whose top is `z = 0.05`).
 * In `observation.environment_state`, the product pose is followed by `left_holding` and
   `right_holding`: the hand holds the product. Both are 1 during a hand-over.
 * Tasks come from the robot's own holds, with the same sentences as the human data: 12 distinct
@@ -392,5 +396,5 @@ differences:
 | 43–49 | `pelvis_x`, `pelvis_y`, `pelvis_z`, `pelvis_qx`, `pelvis_qy`, `pelvis_qz`, `pelvis_qw` | m, unit quaternion | robot world |
 
 `meta/modality.json` groups these slices as `left_leg`, `right_leg`, `waist`, `left_arm`,
-`left_hand`, `right_arm`, `right_hand` and `pelvis`. Full dataset: 111 episodes; train 71, val 10,
-test 11, boundary 3 and rejected 16 (`rejected` is `95:111`).
+`left_hand`, `right_arm`, `right_hand` and `pelvis`. Full dataset: 111 episodes; train 33, val 5,
+test 7, boundary 2 and rejected 64 (`rejected` is `47:111`).

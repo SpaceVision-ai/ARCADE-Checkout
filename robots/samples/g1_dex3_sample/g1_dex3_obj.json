@@ -7,100 +7,6 @@
   "session": "capture_20260818_01"
  },
  "episodes": {
-  "J00601_right": {
-   "dims": {
-    "shape": "box",
-    "l": 0.165,
-    "w": 0.089,
-    "h": 0.025
-   },
-   "product": "box_flat",
-   "mesh": "objects/box_flat/box_flat_p102.obj",
-   "mesh_perm": [
-    1,
-    0,
-    2
-   ],
-   "holding": [
-    {
-     "hand": "right",
-     "start": 24,
-     "end": 117
-    }
-   ],
-   "task_kind": "one_hand",
-   "counter": {
-    "center": [
-     -0.24700000000000003,
-     -0.14949999999999997
-    ],
-    "size": [
-     0.6080000000000001,
-     1.381
-    ],
-    "yaw": 0.0
-   },
-   "check": {
-    "passed": false,
-    "failed": [
-     "not_gripping"
-    ],
-    "hand_in_product_max_mm": 3.9,
-    "hands_min_distance_mm": 21.0,
-    "arm_body_min_distance_mm": 13.7,
-    "arm_body_max_depth_mm": 0.0,
-    "counter_max_mm": 4.0,
-    "com_margin_min_mm": 17.9,
-    "foot_move_max_mm": 0.4
-   }
-  },
-  "J02562_right": {
-   "dims": {
-    "shape": "box",
-    "l": 0.165,
-    "w": 0.089,
-    "h": 0.025
-   },
-   "product": "box_flat",
-   "mesh": "objects/box_flat/box_flat_p102.obj",
-   "mesh_perm": [
-    1,
-    0,
-    2
-   ],
-   "holding": [
-    {
-     "hand": "right",
-     "start": 29,
-     "end": 110
-    }
-   ],
-   "task_kind": "one_hand",
-   "counter": {
-    "center": [
-     -0.24700000000000003,
-     -0.14949999999999997
-    ],
-    "size": [
-     0.6080000000000001,
-     1.381
-    ],
-    "yaw": 0.0
-   },
-   "check": {
-    "passed": false,
-    "failed": [
-     "not_gripping"
-    ],
-    "hand_in_product_max_mm": 4.5,
-    "hands_min_distance_mm": 1.0,
-    "arm_body_min_distance_mm": 30.7,
-    "arm_body_max_depth_mm": 0.0,
-    "counter_max_mm": 3.8,
-    "com_margin_min_mm": 19.3,
-    "foot_move_max_mm": 0.1
-   }
-  },
   "J03826_left": {
    "dims": {
     "shape": "cylinder",
@@ -117,13 +23,69 @@
    "holding": [
     {
      "hand": "left",
-     "start": 24,
-     "end": 91
+     "start": 80,
+     "end": 199
     },
     {
      "hand": "right",
-     "start": 39,
-     "end": 108
+     "start": 118,
+     "end": 248
+    }
+   ],
+   "task_kind": "pass",
+   "counter": {
+    "center": [
+     -0.24700000000000003,
+     -0.14949999999999997
+    ],
+    "size": [
+     0.6080000000000001,
+     1.381
+    ],
+    "yaw": 0.0
+   },
+   "check": {
+    "passed": false,
+    "failed": [
+     "joint_limit_dwell",
+     "product_moves_in_hand"
+    ],
+    "hand_in_product_max_mm": 0.0,
+    "hands_min_distance_mm": 5.8,
+    "arm_body_min_distance_mm": 50.5,
+    "arm_body_max_depth_mm": 0.0,
+    "counter_max_mm": 5.0,
+    "com_margin_min_mm": 22.2,
+    "foot_move_max_mm": 3.1,
+    "joint_limit_dwell_max_s": 3.4,
+    "joint_limit_dwell_joint": "right_wrist_roll_joint",
+    "trunk_lean_over_human_max_deg": 1.1,
+    "trunk_twist_over_human_max_deg": 5.7
+   }
+  },
+  "J06456_left": {
+   "dims": {
+    "shape": "cylinder",
+    "r": 0.03415,
+    "h": 0.209
+   },
+   "product": "bottle_a",
+   "mesh": "objects/bottle_a/bottle_a_p201.obj",
+   "mesh_perm": [
+    2,
+    0,
+    1
+   ],
+   "holding": [
+    {
+     "hand": "left",
+     "start": 51,
+     "end": 115
+    },
+    {
+     "hand": "right",
+     "start": 110,
+     "end": 142
     }
    ],
    "task_kind": "pass",
@@ -141,13 +103,65 @@
    "check": {
     "passed": true,
     "failed": [],
-    "hand_in_product_max_mm": 11.0,
-    "hands_min_distance_mm": 12.6,
-    "arm_body_min_distance_mm": 27.4,
+    "hand_in_product_max_mm": 0.0,
+    "hands_min_distance_mm": 8.9,
+    "arm_body_min_distance_mm": 25.1,
     "arm_body_max_depth_mm": 0.0,
-    "counter_max_mm": 1.0,
-    "com_margin_min_mm": 17.1,
-    "foot_move_max_mm": 0.2
+    "counter_max_mm": 0.0,
+    "com_margin_min_mm": 34.2,
+    "foot_move_max_mm": 1.1,
+    "joint_limit_dwell_max_s": 0.9,
+    "joint_limit_dwell_joint": "left_wrist_pitch_joint",
+    "trunk_lean_over_human_max_deg": -0.7,
+    "trunk_twist_over_human_max_deg": 0.7
+   }
+  },
+  "J06705_right": {
+   "dims": {
+    "shape": "cylinder",
+    "r": 0.033583,
+    "h": 0.208904
+   },
+   "product": "bottle_b",
+   "mesh": "objects/bottle_b/bottle_b_p201.obj",
+   "mesh_perm": [
+    2,
+    0,
+    1
+   ],
+   "holding": [
+    {
+     "hand": "right",
+     "start": 58,
+     "end": 145
+    }
+   ],
+   "task_kind": "one_hand",
+   "counter": {
+    "center": [
+     -0.24700000000000003,
+     -0.14949999999999997
+    ],
+    "size": [
+     0.6080000000000001,
+     1.381
+    ],
+    "yaw": 0.0
+   },
+   "check": {
+    "passed": true,
+    "failed": [],
+    "hand_in_product_max_mm": 0.0,
+    "hands_min_distance_mm": 39.6,
+    "arm_body_min_distance_mm": 63.0,
+    "arm_body_max_depth_mm": 0.0,
+    "counter_max_mm": 0.0,
+    "com_margin_min_mm": 48.1,
+    "foot_move_max_mm": 1.1,
+    "joint_limit_dwell_max_s": 1.1,
+    "joint_limit_dwell_joint": "right_wrist_yaw_joint",
+    "trunk_lean_over_human_max_deg": -0.1,
+    "trunk_twist_over_human_max_deg": 1.5
    }
   }
  }

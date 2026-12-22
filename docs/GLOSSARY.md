@@ -32,7 +32,7 @@
 | **FFW-SH5** | ROBOTIS AI Worker with a swerve base, lift, two 7-DoF arms, a 2-DoF head and two HX5-D20 hands (`robot_type` `ffw_sh5_rev1`) |
 | **UR10e + 2F-140** | two Universal Robots UR10e arms (6 joints each) with Robotiq 2F-140 parallel grippers on fixed bases (`robot_type` `ur10e_2f140_dual`) |
 | **G1 + Dex3-1** | a Unitree G1 humanoid (29 body joints, free-floating pelvis) with two Dex3-1 three-finger hands, 7 joints each (`robot_type` `unitree_g1_dex3`) |
-| **stand** (G1) | the 0.35 m step in front of the counter that the G1 stands on (`PREFIX_ik.json -> stand`, `meta/arcade.json -> stand`). The G1 is about 1.3 m tall; without the step the counter top is at its waist. Robot world: floor `z = 0`, step top `z = 0.35`, counter top `z = 0.80` |
+| **stand** (G1) | the low step (0.05 m) in front of the counter that the G1 stands on (`PREFIX_ik.json -> stand`, `meta/arcade.json -> stand`). The G1 is about 1.3 m tall, so the counter top is at its waist. Robot world: floor `z = 0`, step top `z = 0.05`, counter top `z = 0.80`. Release 1.1.0 used a 0.35 m step |
 | **`finger_joint`** | the one actuated joint of a 2F-140 gripper, rad: 0 open, larger closes. `arcade_retarget.ur10e_2f140.gripper_gap` converts it to the opening in metres, which is what a released value means; `urdf_finger_joint` gives the value with that opening on the fetched URDF |
 | **`source_frame` / `tmap`** | for each robot step, the (fractional) source frame it shows. Steps are slower than the human where the robot cannot keep up |
 | **`counter_h`** | the height of the counter top above the robot's floor (0.80 m, assumed) |

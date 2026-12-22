@@ -196,7 +196,7 @@
         }
     },
     "total_episodes": 3,
-    "total_frames": 399,
+    "total_frames": 629,
     "total_tasks": 2,
     "chunks_size": 1000,
     "data_files_size_in_mb": 100,
@@ -205,7 +205,7 @@
     "video_path": null,
     "robot_type": "unitree_g1_dex3",
     "splits": {
-        "train": "0:1",
-        "rejected": "1:3"
+        "train": "0:2",
+        "rejected": "2:3"
     }
 }
