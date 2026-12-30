@@ -84,7 +84,7 @@ its counts and check results, and preview episodes from it.
 
 | ① Try the free sample | ② Check it your way | ③ License the full dataset |
 |---|---|---|
-| 114 episodes on [Hugging Face](https://huggingface.co/SpaceVision-AI) and in this repository, free for non-commercial research | same layout, same checks and same robots as the licensed data: load it with LeRobot, replay it, read every check result | **30+ products, 10+ people, 4,600+ episodes, and growing**; **research license from $2,000**, RGB video and camera calibration included; volume and format agreed with you: **[contact us](mailto:contact@space-vision.ai?subject=ARCADE-Checkout%20license)** |
+| 114 episodes on [Hugging Face](https://huggingface.co/SpaceVision-AI) and in this repository, free for non-commercial research | same layout, same checks and same robots as the licensed data: load it with LeRobot, replay it, read every check result | **30+ products, 10+ people, 4,600+ episodes, and growing**; **research license from $2,000**, RGB video and camera calibration included; volume and format agreed with you: **[contact us](mailto:arcade@space-vision.ai?subject=ARCADE-Checkout%20license)** |
 
 | | free sample (release 1.1.1) | **licensed dataset** |
 |---|---|---|
@@ -127,7 +127,7 @@ its counts and check results, and preview episodes from it.
 | you want to … | how |
 |---|---|
 | **use the data for non-commercial research** | request access on [Hugging Face](https://huggingface.co/SpaceVision-AI) (gated access, [CC BY-NC 4.0](LICENSE-DATA)) |
-| **license the full dataset** (30+ products, 10+ people, growing, from $2,000), evaluate it for a product, get data for your own site or robot, or you are not sure your use is non-commercial | write to [contact@space-vision.ai](mailto:contact@space-vision.ai?subject=ARCADE-Checkout) with:<br>• your company<br>• your robot (and whether you have its URDF)<br>• what you want to use the data for<br>([work with us](#work-with-us)) |
+| **license the full dataset** (30+ products, 10+ people, growing, from $2,000), evaluate it for a product, get data for your own site or robot, or you are not sure your use is non-commercial | write to [arcade@space-vision.ai](mailto:arcade@space-vision.ai?subject=ARCADE-Checkout) with:<br>• your company<br>• your robot (and whether you have its URDF)<br>• what you want to use the data for<br>([work with us](#work-with-us)) |
 
 | | this release (public) | licensed data |
 |---|---|---|
@@ -427,11 +427,11 @@ ARCADE-Checkout shows what our data pipeline produces. If you need more than thi
 | **see the demonstrations on your robot** | the same recordings retargeted to your arm, gripper, dexterous hand or humanoid, in LeRobot format, every episode with its check. This repository shows it for three robots with very different hands |
 | **build something together** | research and development partnerships on human-to-robot data: capture, reconstruction, retargeting and evaluation |
 
-**Write to [contact@space-vision.ai](mailto:contact@space-vision.ai).**
+**Write to [arcade@space-vision.ai](mailto:arcade@space-vision.ai).**
 
 ## Contact
 
-* **Licensing the full dataset, custom datasets, partnerships**: [contact@space-vision.ai](mailto:contact@space-vision.ai?subject=ARCADE-Checkout%20license)
+* **Licensing the full dataset, custom datasets, partnerships**: [arcade@space-vision.ai](mailto:arcade@space-vision.ai?subject=ARCADE-Checkout%20license)
 * **Non-commercial use**: request access on [Hugging Face](https://huggingface.co/SpaceVision-AI)
 * **Questions about the data or the code**: open an [issue](https://github.com/SpaceVision-AI/ARCADE-Checkout/issues)
 
